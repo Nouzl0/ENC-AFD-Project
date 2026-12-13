@@ -1,0 +1,56 @@
+ticker,name,group,industry,country,currency,cap_2020_eur,rank
+ASML.AS,ASML Holding N.V.,EU AI-linked,Semiconductor Equipment & Materials,Netherlands,EUR,153222818627.29358,1.0
+IFX.DE,Infineon Technologies AG,EU AI-linked,Semiconductors,Germany,EUR,40827571992.41295,2.0
+ABBN.SW,ABB Ltd,EU AI-linked,Electrical Equipment & Parts,Switzerland,CHF,39797533479.14238,3.0
+STMMI.MI,STMicroelectronics N.V.,EU AI-linked,Semiconductors,Switzerland,EUR,27254433161.062263,4.0
+LR.PA,Legrand SA,EU AI-linked,Electrical Equipment & Parts,France,EUR,19133059173.0,5.0
+AMS.SW,ams-OSRAM AG,EU AI-linked,Semiconductors,Austria,CHF,10605718053.40821,6.0
+ASM.AS,ASM International NV,EU AI-linked,Semiconductor Equipment & Materials,Netherlands,EUR,8777680129.140015,7.0
+PRY.MI,Prysmian S.p.A.,EU AI-linked,Electrical Equipment & Parts,Italy,EUR,8704653489.362574,8.0
+SOI.PA,Soitec SA,EU AI-linked,Semiconductor Equipment & Materials,France,EUR,5701650894.328232,9.0
+WAF.DE,Siltronic AG,EU AI-linked,Semiconductors,Germany,EUR,4227300201.4160156,10.0
+LIGHT.AS,Signify N.V.,EU AI-linked,Electrical Equipment & Parts,Netherlands,EUR,4102773274.9289246,11.0
+BESI.AS,BE Semiconductor Industries N.V.,EU AI-linked,Semiconductor Equipment & Materials,Netherlands,EUR,3919319075.905609,12.0
+MELE.BR,Melexis NV,EU AI-linked,Semiconductors,Belgium,EUR,3138238112.7320557,13.0
+NOD.OL,Nordic Semiconductor ASA,EU AI-linked,Semiconductors,Norway,NOK,2602141158.1481004,14.0
+NEX.PA,Nexans S.A.,EU AI-linked,Electrical Equipment & Parts,France,EUR,2581458391.5,15.0
+AI.PA,L'Air Liquide S.A.,EU cyclical,Specialty Chemicals,France,EUR,64156161953.68579,1.0
+BAS.DE,BASF SE,EU cyclical,Chemicals,Germany,EUR,57233529123.738556,2.0
+MBG.DE,Mercedes-Benz Group AG,EU cyclical,Auto Manufacturers,Germany,EUR,45626450846.49403,3.0
+BMW.DE,Bayerische Motoren Werke Aktiengesellschaft,EU cyclical,Auto Manufacturers,Germany,EUR,42697589929.92661,4.0
+STLAM.MI,Stellantis N.V.,EU cyclical,Auto Manufacturers,Netherlands,EUR,40411562022.193405,5.0
+SIKA.SW,Sika AG,EU cyclical,Specialty Chemicals,Switzerland,CHF,36117873875.46731,6.0
+RACE.MI,Ferrari N.V.,EU cyclical,Auto Manufacturers,Italy,EUR,33034552121.311707,7.0
+GIVN.SW,Givaudan SA,EU cyclical,Specialty Chemicals,Switzerland,CHF,32057361369.95625,8.0
+VOW3.DE,Volkswagen AG,EU cyclical,Auto Manufacturers,Germany,EUR,31429833549.326553,9.0
+HOLN.SW,Holcim AG,EU cyclical,Building Materials,Switzerland,CHF,25037651863.57672,10.0
+NSIS-B.CO,Novozymes A/S,EU cyclical,Specialty Chemicals,Denmark,DKK,19360524435.95306,11.0
+EMSN.SW,EMS-CHEMIE HOLDING AG,EU cyclical,Specialty Chemicals,Switzerland,CHF,18574472170.247143,12.0
+KBX.DE,Knorr-Bremse AG,EU cyclical,Auto Parts,Germany,EUR,18002816049.194336,13.0
+CON.DE,Continental Aktiengesellschaft,EU cyclical,Auto Parts,Germany,EUR,16485750114.469711,14.0
+AKZA.AS,Akzo Nobel N.V.,EU cyclical,Specialty Chemicals,Netherlands,EUR,15059204104.614258,15.0
+NESN.SW,Nestlé S.A.,EU defensive,Packaged Foods,Switzerland,CHF,249678482742.38406,1.0
+OR.PA,L'Oréal S.A.,EU defensive,Household & Personal Products,France,EUR,165754284922.60754,2.0
+ULVR.L,Unilever PLC,EU defensive,Household & Personal Products,United Kingdom,GBp,112089227178.02466,3.0
+ABI.BR,Anheuser-Busch InBev SA/NV,EU defensive,Beverages - Brewers,Belgium,EUR,99601425113.25253,4.0
+ALV.DE,Allianz SE,EU defensive,Insurance - Diversified,Germany,EUR,75060642224.56017,5.0
+BATS.L,British American Tobacco p.l.c.,EU defensive,Tobacco,United Kingdom,GBp,64411851859.16677,6.0
+ZURN.SW,Zurich Insurance Group AG,EU defensive,Insurance - Diversified,Switzerland,CHF,51940621040.93322,7.0
+HEIA.AS,Heineken N.V.,EU defensive,Beverages - Brewers,Netherlands,EUR,50889449127.34097,8.0
+RI.PA,Pernod Ricard SA,EU defensive,Beverages - Wineries & Distilleries,France,EUR,39485214010.090485,9.0
+CS.PA,AXA SA,EU defensive,Insurance - Diversified,France,EUR,39478569245.69946,10.0
+BN.PA,Danone S.A.,EU defensive,Packaged Foods,France,EUR,34626572676.3471,11.0
+MUV2.DE,Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München,EU defensive,Insurance - Reinsurance,Germany,EUR,30547752971.555283,12.0
+SREN.SW,Swiss Re AG,EU defensive,Insurance - Reinsurance,Switzerland,CHF,22882968748.09689,13.0
+G.MI,Assicurazioni Generali S.p.A.,EU defensive,Insurance - Diversified,Italy,EUR,21394959500.82235,14.0
+BEI.DE,Beiersdorf Aktiengesellschaft,EU defensive,Household & Personal Products,Germany,EUR,20637384333.46527,15.0
+NVDA,NVIDIA Corporation,US AI,Semiconductors,United States,USD,256294102081.4214,1.0
+INTC,Intel Corporation,US AI,Semiconductors,United States,USD,215280916256.1261,2.0
+AVGO,Broadcom Inc.,US AI,Semiconductors,United States,USD,169931009804.33405,3.0
+QCOM,QUALCOMM Incorporated,US AI,Semiconductors,United States,USD,132524526823.81813,4.0
+AMD,"Advanced Micro Devices, Inc.",US AI,Semiconductors,United States,USD,123404341205.63861,5.0
+TXN,Texas Instruments Incorporated,US AI,Semiconductors,United States,USD,121933649349.92862,6.0
+MU,"Micron Technology, Inc.",US AI,Semiconductors,United States,USD,69369983841.55417,7.0
+ADI,"Analog Devices, Inc.",US AI,Semiconductors,United States,USD,57972670383.06249,8.0
+AMAT,"Applied Materials, Inc.",US AI,Semiconductor Equipment & Materials,United States,USD,55681331848.30489,9.0
+LRCX,Lam Research Corporation,US AI,Semiconductor Equipment & Materials,United States,USD,47963493356.33284,10.0

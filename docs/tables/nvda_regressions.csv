@@ -1,0 +1,5 @@
+"European CAR [0,+1]",Slope on Nvidia AR (t),Extra slope after ChatGPT (t),"Sign-adjusted mean CAR, % (t)",R²,Events
+EU AI-linked,0.08 (1.31),0.16 (1.70),0.27 (0.54),0.05567294430224179,24
+EU defensive,−0.03 (−1.82),0.00 (0.06),−0.16 (−1.15),0.06081220213137384,24
+AI-linked − defensive,0.11 (1.50),0.16 (1.27),0.44 (0.70),0.06010330759715332,24
+AI-linked − cyclical,0.07 (1.12),0.10 (0.94),0.26 (0.56),0.04870339712913563,24

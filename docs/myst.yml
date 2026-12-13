@@ -1,0 +1,84 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: ce3ca642-7faf-48b4-a90b-aec99f5f2b59
+
+  title: "US–EU Market Spillover in AI-Related Stocks"
+  subtitle: "Event-Study and Difference-in-Differences Design"
+  open_access: false
+
+  authors:
+    - name: Nikolas Nosál
+      affiliations:
+        - mendelu
+
+  affiliations:
+    - id: mendelu
+      institution: Mendel University in Brno, Faculty of Business and Economics
+
+  bibliography:
+    - references.bib
+
+  # number figures, tables and equations across chapters
+  numbering:
+    figure:
+      continue: true
+    table:
+      continue: true
+    equation:
+      continue: true
+
+  keywords:
+    - artificial intelligence
+    - stock market spillovers
+    - supply chain linkages
+    - European equities
+
+  parts:
+    abstract: >
+      AI has driven a huge rise in US technology stocks in recent years. 
+      Europe seems to have been left behind, but is that true? Europe builds
+      few AI models, but it makes chips, chip machines and power equipment 
+      for the AI industry. This short study uses daily stock prices from 2021 to
+      2026 to examine how closely European AI suppliers are tied to US AI stocks. 
+      They are tied closely: on US AI crash days they fall 5.5 % more than other 
+      European stocks, and on DeepSeek day they fell 8.2 % more. The link was 
+      already strong before ChatGPT, it reacts to AI news rather than to the US 
+      market as a whole, and most of it shows up on the same day. European AI 
+      suppliers therefore do not protect a portfolio against a fall of US AI stocks.
+
+    acknowledgements: >
+      Seminar paper, for the course Analysis of Financial Data (ENC-AFD),
+      Mendel University in Brno, Faculty of Business and Economics.
+
+    availability: >
+      Prices are public (Yahoo Finance) All tables and figures were created in python 
+      within the project enc_ad_project. The project is accessible at
+
+  exports:
+    - format: pdf
+      template: templates/lapreprint-typst
+      output: exports/project.pdf
+      kind: "Analysis of Financial Data"
+      short_citation: "Nosál"
+      logo: figures/logo.jpg
+      theme: blue.darken(60%)
+
+  toc:
+    - file: index.md
+    - file: introduction.md
+    - file: background.md
+    - file: data.md
+    - file: analysis.md
+    - file: robustness.md
+    - file: conclusion.md
+    - file: appendix.md
+
+site:
+  template: book-theme
+  options:
+    favicon: ~
+    hide_footer_links: true
+    logo_text:
+  parts:
+    primary_sidebar_footer: " "

@@ -1,0 +1,7 @@
+**AI crash days** (30), the 2 % of US trading days with the lowest AI-specific US return (US AI minus beta × S&P 500): 2021: 8 Mar, 10 May; 2022: 27 Jan, 1 Jul, 9 Aug, 16 Nov; 2024: 17 Jul, 1 Aug, 3 Sep, 15 Oct; 2025: 27 Jan; 2026: 4 Feb, 4 Jun, 5 Jun, 16 Jun, 23 Jun, 26 Jun, 1 Jul, 2 Jul, 7 Jul, 15 Jul, 16 Jul, 24 Jul, 28 Jul, 19 Aug, 14 Sep, 22 Oct, 30 Oct, 4 Nov, 24 Nov.
+
+**AI rally days** (30), the 2 % of days with the highest AI-specific US return: 2021: 9 Mar, 4 Nov; 2023: 1 Feb, 25 May, 26 May, 27 Jul; 2024: 31 Jul, 5 Aug, 26 Sep; 2025: 13 Mar, 4 Apr, 7 Apr, 18 Sep; 2026: 2 Jan, 28 Jan, 24 Apr, 5 May, 8 May, 26 May, 2 Jun, 3 Jun, 8 Jun, 11 Jun, 17 Jun, 18 Jun, 25 Jun, 30 Jul, 4 Sep, 8 Sep, 6 Nov.
+
+**US market crash days** (27), the 2 % of days with the lowest S&P 500 return, among the days that are not AI crash or rally days: 2021: 27 Jan, 25 Feb; 2022: 3 Feb, 7 Mar, 22 Apr, 26 Apr, 29 Apr, 5 May, 9 May, 18 May, 9 Jun, 10 Jun, 13 Jun, 16 Jun, 26 Aug, 13 Sep, 7 Oct, 14 Oct, 2 Nov, 15 Dec; 2024: 18 Dec; 2025: 10 Mar, 3 Apr, 10 Apr, 10 Oct; 2026: 5 Nov, 20 Nov.
+
+**Nvidia earnings announcements** (24), all announcements in the sample, released after the US close: 2021: 24 Feb, 26 May, 18 Aug, 17 Nov; 2022: 16 Feb, 25 May, 24 Aug, 16 Nov; 2023: 22 Feb, 24 May, 23 Aug, 21 Nov; 2024: 21 Feb, 22 May, 28 Aug, 20 Nov; 2025: 26 Feb, 28 May, 27 Aug, 19 Nov; 2026: 25 Feb, 20 May, 26 Aug, 17 Nov.

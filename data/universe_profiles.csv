@@ -1,0 +1,578 @@
+symbol,country,industry
+NVDA,United States,Semiconductors
+TSM,Taiwan,Semiconductors
+AVGO,United States,Semiconductors
+SKHY,South Korea,Semiconductors
+MU,United States,Semiconductors
+AMD,United States,Semiconductors
+ASML,Netherlands,Semiconductor Equipment & Materials
+INTC,United States,Semiconductors
+TXN,United States,Semiconductors
+AMAT,United States,Semiconductor Equipment & Materials
+LRCX,United States,Semiconductor Equipment & Materials
+KLAC,United States,Semiconductor Equipment & Materials
+QCOM,United States,Semiconductors
+ARM,United Kingdom,Semiconductors
+ADI,United States,Semiconductors
+MRVL,United States,Semiconductors
+ASX,Taiwan,Semiconductors
+NXPI,Netherlands,Semiconductors
+MPWR,United States,Semiconductors
+SITM,United States,Semiconductors
+STM,Switzerland,Semiconductors
+TER,United States,Semiconductor Equipment & Materials
+ALAB,United States,Semiconductors
+UMC,Taiwan,Semiconductors
+MCHP,United States,Semiconductors
+ON,United States,Semiconductors
+CBRS,United States,Semiconductors
+ENTG,United States,Semiconductor Equipment & Materials
+Q,United States,Semiconductor Equipment & Materials
+GFS,United States,Semiconductors
+LSCC,United States,Semiconductors
+CRDO,Cayman Islands,Semiconductors
+SWKS,United States,Semiconductors
+MTSI,United States,Semiconductors
+TSEM,Israel,Semiconductors
+NVMI,Israel,Semiconductor Equipment & Materials
+SMTC,United States,Semiconductors
+ONTO,United States,Semiconductor Equipment & Materials
+RMBS,United States,Semiconductors
+AMKR,United States,Semiconductor Equipment & Materials
+SLAB,United States,Semiconductors
+FORM,United States,Semiconductor Equipment & Materials
+ALGM,United States,Semiconductors
+PI,United States,Semiconductors
+CRUS,United States,Semiconductors
+SIMO,Hong Kong,Semiconductors
+CAMT,Israel,Semiconductor Equipment & Materials
+SYNA,United States,Semiconductors
+MXL,United States,Semiconductors
+DIOD,United States,Semiconductors
+ACLS,United States,Semiconductor Equipment & Materials
+KLIC,Singapore,Semiconductor Equipment & Materials
+ACMR,United States,Semiconductor Equipment & Materials
+IPGP,United States,Semiconductor Equipment & Materials
+VECO,United States,Semiconductor Equipment & Materials
+AXTI,United States,Semiconductor Equipment & Materials
+POWI,United States,Semiconductors
+LASR,United States,Semiconductors
+NVTS,United States,Semiconductors
+COHU,United States,Semiconductor Equipment & Materials
+UCTT,United States,Semiconductor Equipment & Materials
+AEHR,United States,Semiconductor Equipment & Materials
+AMBA,United States,Semiconductor Equipment & Materials
+PLAB,United States,Semiconductor Equipment & Materials
+IMOS,Taiwan,Semiconductors
+HIMX,Taiwan,Semiconductors
+AMBQ,United States,Semiconductors
+WOLF,United States,Semiconductors
+NVD.DE,United States,Semiconductors
+NVDA.VI,United States,Semiconductors
+NVDA.SW,United States,Semiconductors
+TSFA.VI,Taiwan,Semiconductors
+ABB.ST,Switzerland,Electrical Equipment & Parts
+BROA.VI,United States,Semiconductors
+1YD.DE,United States,Semiconductors
+MU.VI,United States,Semiconductors
+MTE.DE,United States,Semiconductors
+MU.SW,United States,Semiconductors
+AMD.DE,United States,Semiconductors
+AMD.VI,United States,Semiconductors
+0M42.L,Netherlands,
+ASME.DE,Netherlands,Semiconductor Equipment & Materials
+ASML.AS,Netherlands,Semiconductor Equipment & Materials
+ASMN.VI,Netherlands,Semiconductor Equipment & Materials
+ASML.VI,Netherlands,Semiconductor Equipment & Materials
+ASML.SW,Netherlands,Semiconductor Equipment & Materials
+INL.DE,United States,Semiconductors
+INTC.VI,United States,Semiconductors
+0R24.L,United States,
+TII.DE,United States,Semiconductors
+TXN.VI,United States,Semiconductors
+AMAT.VI,United States,Semiconductor Equipment & Materials
+AP2.DE,United States,Semiconductor Equipment & Materials
+LAR0.DE,United States,Semiconductor Equipment & Materials
+LRC2.VI,United States,Semiconductor Equipment & Materials
+AMAT.SW,United States,Semiconductor Equipment & Materials
+KLA.DE,United States,Semiconductor Equipment & Materials
+KLAC.VI,United States,Semiconductor Equipment & Materials
+CATL.VI,China,Electrical Equipment & Parts
+QCOM.VI,United States,Semiconductors
+QCI.DE,United States,Semiconductors
+ADI.VI,United States,Semiconductors
+ANL.DE,United States,Semiconductors
+ABJ.DE,Switzerland,Electrical Equipment & Parts
+ABBNE.SW,Switzerland,Electrical Equipment & Parts
+9MW.DE,United States,Semiconductors
+MRVL.VI,United States,Semiconductors
+ABBN.SW,Switzerland,Electrical Equipment & Parts
+MRVL.SW,United States,Semiconductors
+49V.DE,United States,Electrical Equipment & Parts
+VRT.VI,United States,Electrical Equipment & Parts
+NXPI.VI,Netherlands,Semiconductors
+VNX.DE,Netherlands,Semiconductors
+IFX.DE,Germany,Semiconductors
+MPWR.VI,United States,Semiconductors
+IFX.VI,Germany,Semiconductors
+BE.VI,United States,Electrical Equipment & Parts
+1ZB.DE,United States,Electrical Equipment & Parts
+IFX.SW,Germany,Semiconductors
+NKT.CO,Denmark,Electrical Equipment & Parts
+3HS.DE,United States,Semiconductors
+NOD.OL,Norway,Semiconductors
+STMPA.PA,Switzerland,Semiconductors
+STMMI.MI,Switzerland,Semiconductors
+STMI.VI,Switzerland,Semiconductors
+SGM.DE,Switzerland,Semiconductors
+LR.VI,France,Electrical Equipment & Parts
+LR.PA,France,Electrical Equipment & Parts
+TER.VI,United States,Semiconductor Equipment & Materials
+TEY.DE,United States,Semiconductor Equipment & Materials
+ALAB.VI,United States,Semiconductors
+64B.DE,United States,Semiconductors
+PRY.VI,Italy,Electrical Equipment & Parts
+PRY.MI,Italy,Electrical Equipment & Parts
+MCHP.VI,United States,Semiconductors
+MCP.DE,United States,Semiconductors
+AVS.DE,Netherlands,Semiconductor Equipment & Materials
+ASM.AS,Netherlands,Semiconductor Equipment & Materials
+ASMI.VI,Netherlands,Semiconductor Equipment & Materials
+ONSE.VI,United States,Semiconductors
+XS4.DE,United States,Semiconductors
+Z5O.DE,United States,Semiconductor Equipment & Materials
+AQ.ST,Sweden,Electrical Equipment & Parts
+AWM.DE,United States,Semiconductors
+SWKS.VI,United States,Semiconductors
+SILEX.ST,Sweden,Semiconductor Equipment & Materials
+1HH.VI,China,Semiconductors
+TPRO.MI,Italy,Semiconductors
+BESI.VI,Netherlands,Semiconductor Equipment & Materials
+BESI.AS,Netherlands,Semiconductor Equipment & Materials
+BSI.DE,Netherlands,Semiconductor Equipment & Materials
+NKT.VI,Denmark,Electrical Equipment & Parts
+9FS.DE,United States,Electrical Equipment & Parts
+NEX.VI,France,Electrical Equipment & Parts
+NEX.PA,France,Electrical Equipment & Parts
+NXS.DE,France,Electrical Equipment & Parts
+CENER.BR,Belgium,Electrical Equipment & Parts
+SOH1.DE,France,Semiconductor Equipment & Materials
+SOI.PA,France,Semiconductor Equipment & Materials
+SOI.VI,France,Semiconductor Equipment & Materials
+AIXA.DE,Germany,Semiconductor Equipment & Materials
+AIXT.VI,Germany,Semiconductor Equipment & Materials
+813.DE,United States,Semiconductor Equipment & Materials
+MELE.BR,Belgium,Semiconductors
+MEX.DE,Belgium,Semiconductors
+7J70.DE,United States,Semiconductors
+ELG.DE,Germany,Semiconductors
+ELMO.VI,Germany,Semiconductors
+DQW.DE,Austria,Semiconductors
+AMS2.VI,Austria,Semiconductors
+LGHT.VI,Netherlands,Electrical Equipment & Parts
+LIGHT.AS,Netherlands,Electrical Equipment & Parts
+WAF.DE,Germany,Semiconductors
+G14.DE,Netherlands,Electrical Equipment & Parts
+WAF.VI,Germany,Semiconductors
+AMS.SW,Austria,Semiconductors
+AYB.DE,United States,Semiconductor Equipment & Materials
+PLUG.VI,United States,Electrical Equipment & Parts
+PLUN.DE,United States,Electrical Equipment & Parts
+LAND.SW,Switzerland,Electrical Equipment & Parts
+0J5H.L,Taiwan,
+CMB.MI,Italy,Electrical Equipment & Parts
+DNR.MI,Italy,Electrical Equipment & Parts
+PFS0.DE,Germany,Electrical Equipment & Parts
+ULVR.L,United Kingdom,Household & Personal Products
+BATS.L,United Kingdom,Tobacco
+0R37.L,United States,
+0HN0.L,United States,
+BRKA.VI,United States,Insurance - Diversified
+BRKB.VI,United States,Insurance - Diversified
+BRYN.DE,United States,Insurance - Diversified
+BRK.SW,United States,Insurance - Diversified
+0NOF.L,United States,
+0QZK.L,United States,
+CCC3.DE,United States,Beverages - Non-Alcoholic
+KO.VI,United States,Beverages - Non-Alcoholic
+PG.VI,United States,Household & Personal Products
+PRG.DE,United States,Household & Personal Products
+KO.SW,United States,Beverages - Non-Alcoholic
+SAMPO-SEK.ST,Finland,Insurance - Diversified
+0M8V.L,United States,
+PMOR.VI,United States,Tobacco
+4I1.DE,United States,Tobacco
+OR.PA,France,Household & Personal Products
+LOR.DE,France,Household & Personal Products
+OR.VI,France,Household & Personal Products
+NESR.DE,Switzerland,Packaged Foods
+NESN.SW,Switzerland,Packaged Foods
+ESSITY-A.ST,Sweden,Household & Personal Products
+ESSITY-B.ST,Sweden,Household & Personal Products
+0QOS.L,United States,
+ALV.VI,Germany,Insurance - Diversified
+ALV.DE,Germany,Insurance - Diversified
+PEP.DE,United States,Beverages - Non-Alcoholic
+PEPS.VI,United States,Beverages - Non-Alcoholic
+CARL-A.CO,Denmark,Beverages - Brewers
+GJF.OL,Norway,Insurance - Property & Casualty
+ABI.BR,Belgium,Beverages - Brewers
+1NBA.DE,Belgium,Beverages - Brewers
+ABIN.VI,Belgium,Beverages - Brewers
+AEX.DE,Switzerland,Insurance - Property & Casualty
+CHBB.VI,Switzerland,Insurance - Property & Casualty
+UNA.AS,United Kingdom,Household & Personal Products
+UNV0.DE,United Kingdom,Household & Personal Products
+PGR.VI,United States,Insurance - Property & Casualty
+MOWI.OL,Norway,Farm Products
+ALTR.VI,United States,Tobacco
+PHM7.DE,United States,Tobacco
+BMT.DE,United Kingdom,Tobacco
+PZX.VI,China,Insurance - Life
+ZFIN.DE,Switzerland,Insurance - Diversified
+ORK.OL,Norway,Packaged Foods
+TRYG.CO,Denmark,Insurance - Diversified
+ZURN.SW,Switzerland,Insurance - Diversified
+CS.VI,France,Insurance - Diversified
+CS.PA,France,Insurance - Diversified
+AXA.DE,France,Insurance - Diversified
+LISN.SW,Switzerland,Confectioners
+LISPE.SW,Switzerland,Confectioners
+LISNE.SW,Switzerland,Confectioners
+MNST.VI,United States,Beverages - Non-Alcoholic
+SALM.OL,Norway,Farm Products
+MDLZ.VI,United States,Confectioners
+KTF.DE,United States,Confectioners
+PA9.DE,United States,Insurance - Property & Casualty
+TRV.VI,United States,Insurance - Property & Casualty
+CPA.DE,United States,Household & Personal Products
+COLG.VI,United States,Household & Personal Products
+MUV2.DE,Germany,Insurance - Reinsurance
+MUV2.SW,Germany,Insurance - Reinsurance
+AGEN.VI,Italy,Insurance - Diversified
+ASG.DE,Italy,Insurance - Diversified
+G.MI,Italy,Insurance - Diversified
+KMBC.VI,United States,Household & Personal Products
+KMY.DE,United States,Household & Personal Products
+ALLS.VI,United States,Insurance - Property & Casualty
+AXFO.ST,Sweden,Grocery Stores
+ALS.DE,United States,Insurance - Property & Casualty
+DGED.L,United Kingdom,Beverages - Wineries & Distilleries
+METL.VI,United States,Insurance - Life
+MWZ.DE,United States,Insurance - Life
+AFL.VI,United States,Insurance - Life
+GUI.DE,United Kingdom,Beverages - Wineries & Distilleries
+HNK1.DE,Netherlands,Beverages - Brewers
+HEIA.VI,Netherlands,Beverages - Brewers
+CCEP.MC,United Kingdom,Beverages - Non-Alcoholic
+CCEP.VI,United Kingdom,Beverages - Non-Alcoholic
+HEIA.AS,Netherlands,Beverages - Brewers
+CCEP.AS,United Kingdom,Beverages - Non-Alcoholic
+KDP.VI,United States,Beverages - Non-Alcoholic
+AAK.ST,Sweden,Packaged Foods
+BN.VI,France,Packaged Foods
+BN.PA,France,Packaged Foods
+BSN.DE,France,Packaged Foods
+3RB0.DE,United Kingdom,Household & Personal Products
+SREN.SW,Switzerland,Insurance - Reinsurance
+PROT.OL,Norway,Insurance - Property & Casualty
+TCO0.DE,United Kingdom,Grocery Stores
+ESLA.VI,United States,Household & Personal Products
+ELAA.DE,United States,Household & Personal Products
+AIG.VI,United States,Insurance - Diversified
+KOG.DE,United States,Grocery Stores
+KR.VI,United States,Grocery Stores
+SYY.VI,United States,Food Distribution
+PLL.DE,United States,Insurance - Life
+PRU.VI,United States,Insurance - Life
+HEN.VI,Germany,Household & Personal Products
+HEN3.DE,Germany,Household & Personal Products
+HNR1.DE,Germany,Insurance - Reinsurance
+TLX.DE,Germany,Insurance - Diversified
+TLX.VI,Germany,Insurance - Diversified
+HNR1.VI,Germany,Insurance - Reinsurance
+HFF.DE,United States,Insurance - Diversified
+HSY.VI,United States,Confectioners
+HSY.DE,United States,Confectioners
+HENI.VI,Germany,Household & Personal Products
+HEN.DE,Germany,Household & Personal Products
+ITB.DE,United Kingdom,Tobacco
+AHOG.DE,Netherlands,Grocery Stores
+AD.AS,Netherlands,Grocery Stores
+AD.VI,Netherlands,Grocery Stores
+ADM.DE,United States,
+ARDA.VI,United States,Farm Products
+PRU.DE,Hong Kong,Insurance - Life
+KHC.VI,United States,Packaged Foods
+KHNZ.DE,United States,Packaged Foods
+SLHN.SW,Switzerland,Insurance - Diversified
+LSG.OL,Norway,Packaged Foods
+GU81.DE,United Kingdom,Insurance - Diversified
+SAMPO.HE,Finland,Insurance - Diversified
+SMP0.DE,Finland,Insurance - Diversified
+BAKKA.OL,Denmark,Farm Products
+CHD.VI,United States,Household & Personal Products
+CXU.DE,United States,Household & Personal Products
+HBAN.VI,Switzerland,Insurance - Diversified
+ALMB.CO,Denmark,Insurance - Diversified
+RBREW.CO,Denmark,Beverages - Brewers
+HEIO.VI,Netherlands,Beverages - Brewers
+STZ.VI,United States,Beverages - Brewers
+HEIO.AS,Netherlands,Beverages - Brewers
+CB1A.DE,United States,Beverages - Brewers
+UFH.DE,United States,Food Distribution
+HBAN.SW,Switzerland,Insurance - Diversified
+LISP.VI,Switzerland,Confectioners
+CCH.VI,Switzerland,Beverages - Non-Alcoholic
+NN.VI,Netherlands,Insurance - Diversified
+2NN.DE,Netherlands,Insurance - Diversified
+NN.AS,Netherlands,Insurance - Diversified
+TSN.VI,United States,Farm Products
+TF7A.DE,United States,Farm Products
+UNI.VI,Italy,Insurance - Property & Casualty
+UNI.MI,Italy,Insurance - Property & Casualty
+LISP.SW,Switzerland,Confectioners
+CLA-B.ST,Sweden,Confectioners
+AUSS.OL,Norway,Farm Products
+BEI.VI,Germany,Household & Personal Products
+PER.DE,France,Beverages - Wineries & Distilleries
+RI.VI,France,Beverages - Wineries & Distilleries
+BEI.DE,Germany,Household & Personal Products
+RI.PA,France,Beverages - Wineries & Distilleries
+CARL.VI,Denmark,Beverages - Brewers
+KRZ.IR,Ireland,Packaged Foods
+KYGA.L,Ireland,Packaged Foods
+GIS.VI,United States,Packaged Foods
+GRM.DE,United States,Packaged Foods
+ASRN.VI,Netherlands,Insurance - Diversified
+ASRNL.AS,Netherlands,Insurance - Diversified
+AGS.VI,Belgium,Insurance - Diversified
+FO4N.DE,Belgium,Insurance - Diversified
+TRYG.VI,Denmark,Insurance - Diversified
+JM2.DE,United States,Packaged Foods
+Z98.DE,Netherlands,Packaged Foods
+SCST.ST,Sweden,Packaged Foods
+BIOMAR.CO,Denmark,Farm Products
+CXX.DE,United States,Household & Personal Products
+PUIG.MC,Spain,Household & Personal Products
+CMAB.DE,Spain,Insurance - Diversified
+MAP.VI,Spain,Insurance - Diversified
+MAP.MC,Spain,Insurance - Diversified
+MKC.VI,United States,Packaged Foods
+LOTB.VI,Belgium,Packaged Foods
+LOTB.BR,Belgium,Packaged Foods
+UIE.CO,Malta,Farm Products
+JMT.LS,Portugal,Food Distribution
+AEGN.VI,Netherlands,Insurance - Diversified
+AGN.AS,Netherlands,Insurance - Diversified
+MICC.AS,Netherlands,Packaged Foods
+KESKOB.HE,Finland,Grocery Stores
+KESKOA.HE,Finland,Grocery Stores
+HRL.VI,United States,Packaged Foods
+CA.PA,France,Grocery Stores
+CAR.DE,France,Grocery Stores
+CARR.VI,France,Grocery Stores
+VIG.VI,Austria,Insurance - Diversified
+0JKF.L,United States,
+CPR.MI,Italy,Beverages - Wineries & Distilleries
+V76.DE,United States,Beverages - Non-Alcoholic
+BARN.VI,Switzerland,Confectioners
+BCLN.DE,Switzerland,Confectioners
+BARN.SW,Switzerland,Confectioners
+CAO.DE,United States,Packaged Foods
+CSC.DE,United States,Packaged Foods
+SDRC.DE,France,Insurance - Reinsurance
+SCR.PA,France,Insurance - Reinsurance
+SCR.VI,France,Insurance - Reinsurance
+UN9.DE,Austria,Insurance - Diversified
+UQA.VI,Austria,Insurance - Diversified
+EMMN.SW,Switzerland,Packaged Foods
+SON.LS,Portugal,Grocery Stores
+GLB.L,Ireland,Packaged Foods
+COLR.BR,Belgium,Grocery Stores
+COLR.VI,Belgium,Grocery Stores
+GL9.IR,Ireland,Packaged Foods
+LOUP.PA,France,Farm Products
+COTY.PA,United States,Household & Personal Products
+ITP.PA,France,Household & Personal Products
+RBRE.VI,Denmark,Beverages - Brewers
+0R1.DE,Denmark,Beverages - Brewers
+RCO.PA,France,Beverages - Wineries & Distilleries
+RCO.VI,France,Beverages - Wineries & Distilleries
+EBRO.MC,Spain,Packaged Foods
+MEO2.VI,Germany,Food Distribution
+BB.PA,France,Household & Personal Products
+65C.DE,France,Insurance - Reinsurance
+COFA.PA,France,Insurance - Reinsurance
+SZU.DE,Germany,Packaged Foods
+SZU.VI,Germany,Packaged Foods
+VAHN.SW,Switzerland,Insurance - Diversified
+BFG.MI,Italy,Farm Products
+BELL.SW,Switzerland,Packaged Foods
+SPA.BR,Belgium,Beverages - Non-Alcoholic
+NBG6.DE,Germany,Insurance - Diversified
+LDA.MC,Spain,Insurance - Property & Casualty
+ICOS.MI,Italy,Household & Personal Products
+WUW.VI,Germany,Insurance - Life
+WUW.DE,Germany,Insurance - Life
+NWL.MI,Italy,Packaged Foods
+SIP.BR,Belgium,Farm Products
+ITM.MI,Italy,Packaged Foods
+ARYN.SW,Switzerland,Packaged Foods
+AGS.BR,Belgium,Insurance - Diversified
+CARL-B.CO,Denmark,Beverages - Brewers
+TYT.L,Japan,Auto Manufacturers
+TL0.DE,United States,Auto Manufacturers
+TSLA.VI,United States,Auto Manufacturers
+0R0X.L,United States,
+LIN.VI,United Kingdom,Specialty Chemicals
+LIN.DE,,
+NSIS-B.CO,Denmark,Specialty Chemicals
+AI.VI,France,Specialty Chemicals
+AIL.DE,France,Specialty Chemicals
+AI.PA,France,Specialty Chemicals
+ALIV-SDB.ST,Sweden,Auto Parts
+ECL.VI,United States,Specialty Chemicals
+SHWW.VI,United States,Specialty Chemicals
+ECJ.DE,United States,Specialty Chemicals
+SJ3.DE,United States,Specialty Chemicals
+0R0E.L,United States,
+ORLY.VI,United States,Auto Parts
+APCD.VI,United States,Specialty Chemicals
+RACE.VI,Italy,Auto Manufacturers
+2FE.DE,Italy,Auto Manufacturers
+AP3.DE,United States,Specialty Chemicals
+RACE.MI,Italy,Auto Manufacturers
+GMOT.VI,United States,Auto Manufacturers
+8GM.DE,United States,Auto Manufacturers
+CRH.VI,Ireland,Building Materials
+BY6.VI,China,Auto Manufacturers
+AZO.VI,United States,Auto Parts
+HLBN.DE,Switzerland,Building Materials
+0P4F.L,United States,
+BAS.DE,Germany,Chemicals
+BAS.VI,Germany,Chemicals
+FORD.VI,United States,Auto Manufacturers
+FMC1.DE,United States,Auto Manufacturers
+HOLN.SW,Switzerland,Building Materials
+P911.DE,Germany,Auto Manufacturers
+P911.VI,Germany,Auto Manufacturers
+GIVN.SW,Switzerland,Specialty Chemicals
+MBG.VI,Germany,Auto Manufacturers
+MBG.DE,Germany,Auto Manufacturers
+BMW.VI,Germany,Auto Manufacturers
+BMW.DE,Germany,Auto Manufacturers
+MBG.SW,Germany,Auto Manufacturers
+HEI.DE,Germany,Building Materials
+VOW.VI,Germany,Auto Manufacturers
+VOWI.VI,Germany,Auto Manufacturers
+VOW.DE,Germany,Auto Manufacturers
+VOW3.DE,Germany,Auto Manufacturers
+BMW.SW,Germany,Auto Manufacturers
+SIKA.SW,Switzerland,Specialty Chemicals
+NZYM.VI,Denmark,Specialty Chemicals
+NZM2.DE,Denmark,Specialty Chemicals
+VOLCAR-B.ST,Sweden,Auto Manufacturers
+DSFIR.AS,Switzerland,Specialty Chemicals
+ZX6.DE,Switzerland,Specialty Chemicals
+DSFI.VI,Switzerland,Specialty Chemicals
+PPG.VI,United States,Specialty Chemicals
+DSFIR.SW,Switzerland,Specialty Chemicals
+WI4.VI,China,Auto Manufacturers
+EMSN.VI,Switzerland,Specialty Chemicals
+AMRZ.SW,Switzerland,Building Materials
+IFF.VI,United States,Specialty Chemicals
+6D8.DE,United States,Specialty Chemicals
+DOW.VI,United States,Chemicals
+EMSN.SW,Switzerland,Specialty Chemicals
+KBX.VI,Germany,Auto Parts
+KBX.DE,Germany,Auto Parts
+JHA1.DE,Ireland,Building Materials
+GRU.VI,Hong Kong,Auto Manufacturers
+BRG.OL,Norway,Specialty Chemicals
+CON.DE,Germany,Auto Parts
+SY1.DE,Germany,Specialty Chemicals
+SY1.VI,Germany,Specialty Chemicals
+ELK.OL,Norway,Specialty Chemicals
+AKZA.AS,Netherlands,Specialty Chemicals
+AKZO.VI,Netherlands,Specialty Chemicals
+ALBE.VI,United States,Specialty Chemicals
+AMC.DE,United States,Specialty Chemicals
+STLAP.PA,Netherlands,Auto Manufacturers
+STLAM.MI,Netherlands,Auto Manufacturers
+8TI.DE,Netherlands,Auto Manufacturers
+EVK.DE,Germany,Specialty Chemicals
+EVK.VI,Germany,Specialty Chemicals
+SYENS.BR,Belgium,Chemicals
+SYEN.VI,Belgium,Chemicals
+BNR.VI,Germany,Specialty Chemicals
+BNR.DE,Germany,Specialty Chemicals
+BZU.VI,Italy,Building Materials
+BZU.MI,Italy,Building Materials
+RNO.VI,France,Auto Manufacturers
+RNO.PA,France,Auto Manufacturers
+RNL.DE,France,Auto Manufacturers
+HLE.VI,Germany,Auto Parts
+PAH3.DE,Germany,Auto Manufacturers
+PAH3.VI,Germany,Auto Manufacturers
+PC.VI,Italy,Auto Parts
+PIRC.MI,Italy,Auto Parts
+SOL.MI,Italy,Specialty Chemicals
+IMCD.AS,Netherlands,Specialty Chemicals
+IMCD.VI,Netherlands,Specialty Chemicals
+FPE4.VI,Germany,Specialty Chemicals
+FPE3.DE,Germany,Specialty Chemicals
+FPE.VI,Germany,Specialty Chemicals
+SHA0.DE,Germany,Auto Parts
+FPE.DE,Germany,Specialty Chemicals
+SHA1.VI,Germany,Auto Parts
+GRV.VI,China,Auto Manufacturers
+AKE.VI,France,Specialty Chemicals
+AKE.PA,France,Specialty Chemicals
+DESN.SW,Switzerland,Chemicals
+WCH.VI,Germany,Specialty Chemicals
+WCH.DE,Germany,Specialty Chemicals
+CLN.VI,Switzerland,Specialty Chemicals
+CIE.VI,Spain,Auto Parts
+TITC.BR,Belgium,Building Materials
+CIE.MC,Spain,Auto Parts
+CLN.SW,Switzerland,Specialty Chemicals
+AMV0.VI,Germany,Auto Parts
+AMV0.DE,Germany,Auto Parts
+BRE2.VI,Italy,Auto Parts
+BRE.MI,Italy,Auto Parts
+AZE.BR,Belgium,Specialty Chemicals
+AZE.VI,Belgium,Specialty Chemicals
+VCT.PA,France,Building Materials
+FR.PA,France,Auto Parts
+FR.VI,France,Auto Parts
+SOLB.VI,Belgium,Chemicals
+SOL.DE,Belgium,Chemicals
+SOLB.BR,Belgium,Chemicals
+CEM.MI,Netherlands,Building Materials
+CMO.MC,Spain,Building Materials
+KEMIRA.HE,Finland,Chemicals
+NK.PA,France,Specialty Chemicals
+SOLV.BR,Belgium,Chemicals
+NRE.DE,Finland,Auto Parts
+TYRES.HE,Finland,Auto Parts
+FAU.DE,France,Auto Parts
+FRVIA.PA,France,Auto Parts
+RBT.PA,France,Chemicals
+GEST.MC,Spain,Auto Parts
+CHEM.VI,United States,Specialty Chemicals
+IMC.MC,Spain,Building Materials
+WIB.DE,Austria,Building Materials
+WIE.VI,Austria,Building Materials
+ACT2.VI,Germany,Specialty Chemicals
+ACT0.DE,Germany,Specialty Chemicals
+CRBN.AS,Netherlands,Specialty Chemicals
+VBK.DE,Germany,Specialty Chemicals
+VBKG.VI,Germany,Specialty Chemicals
+OPM.PA,France,Auto Parts
+CBE.PA,France,Chemicals
+CALT.MI,Italy,Building Materials
+SFQ2.VI,Germany,Auto Parts
+SFQ.DE,Germany,Auto Parts
+HLE.DE,Germany,Auto Parts
+HPOL-B.ST,Sweden,Specialty Chemicals

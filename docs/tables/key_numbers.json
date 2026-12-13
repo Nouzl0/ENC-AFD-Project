@@ -1,0 +1,1521 @@
+{
+  "sample": {
+    "start": "2021-01-01",
+    "end": "2026-11-30",
+    "eu_days": 1509,
+    "us_days": 1484,
+    "joint_days": 1466,
+    "n_ai": 15,
+    "n_ctrl": 15,
+    "n_us": 10,
+    "n_earnings": 24
+  },
+  "descriptives": {
+    "value_end": {
+      "US AI": 493.6934,
+      "EU AI-linked": 194.0633,
+      "EU defensive": 184.9121,
+      "EU cyclical": 138.1042
+    },
+    "US AI Before ChatGPT Volatility p.a. (%)": 36.7019,
+    "US AI Before ChatGPT Weekly corr. with US AI": 1.0,
+    "US AI Before ChatGPT Return p.a. (%)": 6.9058,
+    "US AI After ChatGPT Volatility p.a. (%)": 38.8288,
+    "US AI After ChatGPT Weekly corr. with US AI": 1.0,
+    "US AI After ChatGPT Return p.a. (%)": 47.5825,
+    "US AI 2021–2026 Volatility p.a. (%)": 38.1589,
+    "US AI 2021–2026 Weekly corr. with US AI": 1.0,
+    "US AI 2021–2026 Return p.a. (%)": 34.3982,
+    "EU AI-linked Before ChatGPT Volatility p.a. (%)": 29.1908,
+    "EU AI-linked Before ChatGPT Weekly corr. with US AI": 0.8091,
+    "EU AI-linked Before ChatGPT Return p.a. (%)": 11.7711,
+    "EU AI-linked After ChatGPT Volatility p.a. (%)": 30.6621,
+    "EU AI-linked After ChatGPT Weekly corr. with US AI": 0.7691,
+    "EU AI-linked After ChatGPT Return p.a. (%)": 17.4974,
+    "EU AI-linked 2021–2026 Volatility p.a. (%)": 30.182,
+    "EU AI-linked 2021–2026 Weekly corr. with US AI": 0.779,
+    "EU AI-linked 2021–2026 Return p.a. (%)": 15.6341,
+    "EU defensive Before ChatGPT Volatility p.a. (%)": 14.6878,
+    "EU defensive Before ChatGPT Weekly corr. with US AI": 0.3157,
+    "EU defensive Before ChatGPT Return p.a. (%)": 10.5425,
+    "EU defensive After ChatGPT Volatility p.a. (%)": 12.2895,
+    "EU defensive After ChatGPT Weekly corr. with US AI": 0.095,
+    "EU defensive After ChatGPT Return p.a. (%)": 11.4099,
+    "EU defensive 2021–2026 Volatility p.a. (%)": 13.1132,
+    "EU defensive 2021–2026 Weekly corr. with US AI": 0.1627,
+    "EU defensive 2021–2026 Return p.a. (%)": 11.1277,
+    "EU cyclical Before ChatGPT Volatility p.a. (%)": 21.025,
+    "EU cyclical Before ChatGPT Weekly corr. with US AI": 0.6098,
+    "EU cyclical Before ChatGPT Return p.a. (%)": 3.38,
+    "EU cyclical After ChatGPT Volatility p.a. (%)": 16.8956,
+    "EU cyclical After ChatGPT Weekly corr. with US AI": 0.4015,
+    "EU cyclical After ChatGPT Return p.a. (%)": 8.852,
+    "EU cyclical 2021–2026 Volatility p.a. (%)": 18.3352,
+    "EU cyclical 2021–2026 Weekly corr. with US AI": 0.4654,
+    "EU cyclical 2021–2026 Return p.a. (%)": 7.0715
+  },
+  "event_study": {
+    "raw": {
+      "deepseek": {
+        "NVDA": -16.9682,
+        "US AI": -6.7267,
+        "S&P 500": -1.4581,
+        "EU AI-linked": -4.1526,
+        "EU defensive": 2.0093,
+        "EU cyclical": 1.2029,
+        "STOXX 600": -0.0717
+      },
+      "liberation": {
+        "NVDA": -7.8065,
+        "US AI": -8.7883,
+        "S&P 500": -4.8396,
+        "EU AI-linked": -6.3256,
+        "EU defensive": -0.2437,
+        "EU cyclical": -3.3883,
+        "STOXX 600": -2.5702
+      }
+    },
+    "events": {
+      "deepseek": {
+        "US_AI": {
+          "[0,0]": {
+            "car": -3.4701,
+            "t": -2.6222,
+            "p": 0.0094
+          },
+          "[0,+1]": {
+            "car": -5.6487,
+            "t": -3.0182,
+            "p": 0.0029
+          },
+          "[0,+5]": {
+            "car": -2.1073,
+            "t": -0.6501,
+            "p": 0.5164
+          }
+        },
+        "EU_AI": {
+          "[0,0]": {
+            "car": -3.964,
+            "t": -3.5523,
+            "p": 0.0005
+          },
+          "[0,+1]": {
+            "car": -5.9975,
+            "t": -3.8004,
+            "p": 0.0002
+          },
+          "[0,+5]": {
+            "car": -8.01,
+            "t": -2.9304,
+            "p": 0.0038
+          }
+        },
+        "EU_CTRL": {
+          "[0,0]": {
+            "car": 2.0672,
+            "t": 4.6715,
+            "p": 0.0
+          },
+          "[0,+1]": {
+            "car": 2.2433,
+            "t": 3.5846,
+            "p": 0.0004
+          },
+          "[0,+5]": {
+            "car": 0.9925,
+            "t": 0.9156,
+            "p": 0.3609
+          }
+        },
+        "EU_CYC": {
+          "[0,0]": {
+            "car": 1.3429,
+            "t": 2.701,
+            "p": 0.0075
+          },
+          "[0,+1]": {
+            "car": 0.922,
+            "t": 1.3113,
+            "p": 0.1912
+          },
+          "[0,+5]": {
+            "car": -1.5691,
+            "t": -1.2884,
+            "p": 0.1991
+          }
+        },
+        "SPREAD": {
+          "[0,0]": {
+            "car": -6.0312,
+            "t": -4.4907,
+            "p": 0.0
+          },
+          "[0,+1]": {
+            "car": -8.2408,
+            "t": -4.3387,
+            "p": 0.0
+          },
+          "[0,+5]": {
+            "car": -9.0025,
+            "t": -2.7365,
+            "p": 0.0068
+          }
+        },
+        "SPREAD_CYC": {
+          "[0,0]": {
+            "car": -5.3069,
+            "t": -4.4618,
+            "p": 0.0
+          },
+          "[0,+1]": {
+            "car": -6.9195,
+            "t": -4.1137,
+            "p": 0.0001
+          },
+          "[0,+5]": {
+            "car": -6.4409,
+            "t": -2.2108,
+            "p": 0.0282
+          }
+        }
+      },
+      "liberation": {
+        "US_AI": {
+          "[0,0]": {
+            "car": 1.4478,
+            "t": 1.0862,
+            "p": 0.2787
+          },
+          "[0,+1]": {
+            "car": 5.4233,
+            "t": 2.8769,
+            "p": 0.0045
+          },
+          "[0,+5]": {
+            "car": 6.5088,
+            "t": 1.9935,
+            "p": 0.0476
+          }
+        },
+        "EU_AI": {
+          "[0,0]": {
+            "car": -2.2724,
+            "t": -2.0777,
+            "p": 0.039
+          },
+          "[0,+1]": {
+            "car": 0.1485,
+            "t": 0.096,
+            "p": 0.9236
+          },
+          "[0,+5]": {
+            "car": 0.9985,
+            "t": 0.3727,
+            "p": 0.7097
+          }
+        },
+        "EU_CTRL": {
+          "[0,0]": {
+            "car": 1.7106,
+            "t": 3.7392,
+            "p": 0.0002
+          },
+          "[0,+1]": {
+            "car": 2.1069,
+            "t": 3.2566,
+            "p": 0.0013
+          },
+          "[0,+5]": {
+            "car": 2.3253,
+            "t": 2.0751,
+            "p": 0.0393
+          }
+        },
+        "EU_CYC": {
+          "[0,0]": {
+            "car": -0.4082,
+            "t": -0.7122,
+            "p": 0.4772
+          },
+          "[0,+1]": {
+            "car": 2.2252,
+            "t": 2.7454,
+            "p": 0.0066
+          },
+          "[0,+5]": {
+            "car": 1.4152,
+            "t": 1.008,
+            "p": 0.3147
+          }
+        },
+        "SPREAD": {
+          "[0,0]": {
+            "car": -3.983,
+            "t": -3.0295,
+            "p": 0.0028
+          },
+          "[0,+1]": {
+            "car": -1.9584,
+            "t": -1.0533,
+            "p": 0.2935
+          },
+          "[0,+5]": {
+            "car": -1.3268,
+            "t": -0.412,
+            "p": 0.6808
+          }
+        },
+        "SPREAD_CYC": {
+          "[0,0]": {
+            "car": -1.8642,
+            "t": -1.5672,
+            "p": 0.1186
+          },
+          "[0,+1]": {
+            "car": -2.0767,
+            "t": -1.2345,
+            "p": 0.2185
+          },
+          "[0,+5]": {
+            "car": -0.4166,
+            "t": -0.143,
+            "p": 0.8864
+          }
+        }
+      }
+    },
+    "nvda": {
+      "ai": {
+        "slope": 0.0812,
+        "t": 1.3114,
+        "p": 0.1897,
+        "extra_post": 0.1606,
+        "p_extra_post": 0.0897,
+        "signed_mean": 0.272,
+        "signed_t": 0.5441,
+        "signed_p": 0.5916
+      },
+      "ctrl": {
+        "slope": -0.0251,
+        "t": -1.8189,
+        "p": 0.0689,
+        "extra_post": 0.0023,
+        "p_extra_post": 0.954,
+        "signed_mean": -0.1632,
+        "signed_t": -1.1486,
+        "signed_p": 0.2625
+      },
+      "spread": {
+        "slope": 0.1063,
+        "t": 1.5001,
+        "p": 0.1336,
+        "extra_post": 0.1583,
+        "p_extra_post": 0.2054,
+        "signed_mean": 0.4352,
+        "signed_t": 0.6979,
+        "signed_p": 0.4922
+      },
+      "spread_cyc": {
+        "slope": 0.0718,
+        "t": 1.1181,
+        "p": 0.2635,
+        "extra_post": 0.0954,
+        "p_extra_post": 0.3478,
+        "signed_mean": 0.2622,
+        "signed_t": 0.5609,
+        "signed_p": 0.5803
+      }
+    },
+    "nvda_n": 24,
+    "shock": [
+      {
+        "Days": "AI crash days",
+        "N": 30,
+        "Portfolio": "EU AI-linked",
+        "_same": -3.1758,
+        "_next": -0.9552,
+        "_car": -4.131,
+        "_t": -7.0312
+      },
+      {
+        "Days": "AI crash days",
+        "N": 30,
+        "Portfolio": "EU defensive",
+        "_same": 0.9715,
+        "_next": 0.3755,
+        "_car": 1.347,
+        "_t": 6.7433
+      },
+      {
+        "Days": "AI crash days",
+        "N": 30,
+        "Portfolio": "EU cyclical",
+        "_same": 0.321,
+        "_next": 0.0638,
+        "_car": 0.3848,
+        "_t": 1.5967
+      },
+      {
+        "Days": "AI crash days",
+        "N": 30,
+        "Portfolio": "AI-linked − defensive",
+        "_same": -4.1473,
+        "_next": -1.3307,
+        "_car": -5.478,
+        "_t": -7.8374
+      },
+      {
+        "Days": "AI crash days",
+        "N": 30,
+        "Portfolio": "AI-linked − cyclical",
+        "_same": -3.4968,
+        "_next": -1.019,
+        "_car": -4.5158,
+        "_t": -6.5548
+      },
+      {
+        "Days": "  before ChatGPT",
+        "N": 6,
+        "Portfolio": "EU AI-linked",
+        "_same": -1.9303,
+        "_next": 0.3274,
+        "_car": -1.6029,
+        "_t": -1.9227
+      },
+      {
+        "Days": "  before ChatGPT",
+        "N": 6,
+        "Portfolio": "EU defensive",
+        "_same": 0.567,
+        "_next": -0.1867,
+        "_car": 0.3803,
+        "_t": 1.0189
+      },
+      {
+        "Days": "  before ChatGPT",
+        "N": 6,
+        "Portfolio": "EU cyclical",
+        "_same": -0.2835,
+        "_next": -0.1916,
+        "_car": -0.4751,
+        "_t": -1.6192
+      },
+      {
+        "Days": "  before ChatGPT",
+        "N": 6,
+        "Portfolio": "AI-linked − defensive",
+        "_same": -2.4973,
+        "_next": 0.5141,
+        "_car": -1.9832,
+        "_t": -1.9783
+      },
+      {
+        "Days": "  before ChatGPT",
+        "N": 6,
+        "Portfolio": "AI-linked − cyclical",
+        "_same": -1.6468,
+        "_next": 0.519,
+        "_car": -1.1278,
+        "_t": -1.1412
+      },
+      {
+        "Days": "  after ChatGPT",
+        "N": 24,
+        "Portfolio": "EU AI-linked",
+        "_same": -3.4872,
+        "_next": -1.2758,
+        "_car": -4.763,
+        "_t": -7.3545
+      },
+      {
+        "Days": "  after ChatGPT",
+        "N": 24,
+        "Portfolio": "EU defensive",
+        "_same": 1.0726,
+        "_next": 0.5161,
+        "_car": 1.5887,
+        "_t": 7.6954
+      },
+      {
+        "Days": "  after ChatGPT",
+        "N": 24,
+        "Portfolio": "EU cyclical",
+        "_same": 0.4721,
+        "_next": 0.1277,
+        "_car": 0.5998,
+        "_t": 2.164
+      },
+      {
+        "Days": "  after ChatGPT",
+        "N": 24,
+        "Portfolio": "AI-linked − defensive",
+        "_same": -4.5598,
+        "_next": -1.7919,
+        "_car": -6.3517,
+        "_t": -8.5692
+      },
+      {
+        "Days": "  after ChatGPT",
+        "N": 24,
+        "Portfolio": "AI-linked − cyclical",
+        "_same": -3.9593,
+        "_next": -1.4035,
+        "_car": -5.3628,
+        "_t": -7.3044
+      },
+      {
+        "Days": "AI rally days",
+        "N": 30,
+        "Portfolio": "EU AI-linked",
+        "_same": 1.832,
+        "_next": 0.086,
+        "_car": 1.918,
+        "_t": 4.1448
+      },
+      {
+        "Days": "AI rally days",
+        "N": 30,
+        "Portfolio": "EU defensive",
+        "_same": -0.2564,
+        "_next": -0.0192,
+        "_car": -0.2757,
+        "_t": -1.3837
+      },
+      {
+        "Days": "AI rally days",
+        "N": 30,
+        "Portfolio": "EU cyclical",
+        "_same": -0.0655,
+        "_next": 0.0617,
+        "_car": -0.0037,
+        "_t": -0.0138
+      },
+      {
+        "Days": "AI rally days",
+        "N": 30,
+        "Portfolio": "AI-linked − defensive",
+        "_same": 2.0885,
+        "_next": 0.1052,
+        "_car": 2.1937,
+        "_t": 3.6223
+      },
+      {
+        "Days": "AI rally days",
+        "N": 30,
+        "Portfolio": "AI-linked − cyclical",
+        "_same": 1.8975,
+        "_next": 0.0243,
+        "_car": 1.9218,
+        "_t": 3.701
+      },
+      {
+        "Days": "US market crash days",
+        "N": 27,
+        "Portfolio": "EU AI-linked",
+        "_same": -0.9639,
+        "_next": 0.4512,
+        "_car": -0.5127,
+        "_t": -1.7253
+      },
+      {
+        "Days": "US market crash days",
+        "N": 27,
+        "Portfolio": "EU defensive",
+        "_same": 0.3319,
+        "_next": -0.1107,
+        "_car": 0.2212,
+        "_t": 1.2863
+      },
+      {
+        "Days": "US market crash days",
+        "N": 27,
+        "Portfolio": "EU cyclical",
+        "_same": -0.091,
+        "_next": 0.1812,
+        "_car": 0.0903,
+        "_t": 0.4339
+      },
+      {
+        "Days": "US market crash days",
+        "N": 27,
+        "Portfolio": "AI-linked − defensive",
+        "_same": -1.2958,
+        "_next": 0.5619,
+        "_car": -0.7339,
+        "_t": -2.0289
+      },
+      {
+        "Days": "US market crash days",
+        "N": 27,
+        "Portfolio": "AI-linked − cyclical",
+        "_same": -0.8729,
+        "_next": 0.27,
+        "_car": -0.603,
+        "_t": -2.1424
+      }
+    ],
+    "shock_types": {
+      "AI crash": [
+        "2021-03-08",
+        "2021-05-10",
+        "2022-01-27",
+        "2022-07-01",
+        "2022-08-09",
+        "2022-11-16",
+        "2024-07-17",
+        "2024-08-01",
+        "2024-09-03",
+        "2024-10-15",
+        "2025-01-27",
+        "2026-02-04",
+        "2026-06-04",
+        "2026-06-05",
+        "2026-06-16",
+        "2026-06-23",
+        "2026-06-26",
+        "2026-07-01",
+        "2026-07-02",
+        "2026-07-07",
+        "2026-07-15",
+        "2026-07-16",
+        "2026-07-24",
+        "2026-07-28",
+        "2026-08-19",
+        "2026-09-14",
+        "2026-10-22",
+        "2026-10-30",
+        "2026-11-04",
+        "2026-11-24"
+      ],
+      "AI rally": [
+        "2021-03-09",
+        "2021-11-04",
+        "2023-02-01",
+        "2023-05-25",
+        "2023-05-26",
+        "2023-07-27",
+        "2024-07-31",
+        "2024-08-05",
+        "2024-09-26",
+        "2025-03-13",
+        "2025-04-04",
+        "2025-04-07",
+        "2025-09-18",
+        "2026-01-02",
+        "2026-01-28",
+        "2026-04-24",
+        "2026-05-05",
+        "2026-05-08",
+        "2026-05-26",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-08",
+        "2026-06-11",
+        "2026-06-17",
+        "2026-06-18",
+        "2026-06-25",
+        "2026-07-30",
+        "2026-09-04",
+        "2026-09-08",
+        "2026-11-06"
+      ],
+      "US market crash": [
+        "2021-01-27",
+        "2021-02-25",
+        "2022-02-03",
+        "2022-03-07",
+        "2022-04-22",
+        "2022-04-26",
+        "2022-04-29",
+        "2022-05-05",
+        "2022-05-09",
+        "2022-05-18",
+        "2022-06-09",
+        "2022-06-10",
+        "2022-06-13",
+        "2022-06-16",
+        "2022-08-26",
+        "2022-09-13",
+        "2022-10-07",
+        "2022-10-14",
+        "2022-11-02",
+        "2022-12-15",
+        "2024-12-18",
+        "2025-03-10",
+        "2025-04-03",
+        "2025-04-10",
+        "2025-10-10",
+        "2026-11-05",
+        "2026-11-20"
+      ]
+    },
+    "asymmetry": {
+      "SPREAD": {
+        "crash": 1.3586,
+        "rally": 0.584,
+        "t": 3.5048,
+        "p": 0.0009
+      },
+      "SPREAD_CYC": {
+        "crash": 1.0955,
+        "rally": 0.5101,
+        "t": 2.939,
+        "p": 0.0047
+      }
+    },
+    "ai_vs_market": {
+      "SPREAD": {
+        "Intercept": {
+          "coef": -0.0759,
+          "se": 0.033,
+          "t": -2.3008,
+          "p": 0.0214
+        },
+        "x0": {
+          "coef": 0.6413,
+          "se": 0.0346,
+          "t": 18.5217,
+          "p": 0.0
+        },
+        "x1": {
+          "coef": 0.1151,
+          "se": 0.028,
+          "t": 4.108,
+          "p": 0.0
+        },
+        "m0": {
+          "coef": 0.2966,
+          "se": 0.0335,
+          "t": 8.8449,
+          "p": 0.0
+        },
+        "m1": {
+          "coef": 0.0774,
+          "se": 0.0261,
+          "t": 2.9617,
+          "p": 0.0031
+        },
+        "eu": {
+          "coef": 0.5379,
+          "se": 0.0688,
+          "t": 7.8161,
+          "p": 0.0
+        },
+        "r2": 0.4677,
+        "equal": {
+          "diff": 0.3825,
+          "t": 5.2885,
+          "p": 0.0
+        }
+      },
+      "SPREAD_CYC": {
+        "Intercept": {
+          "coef": -0.0306,
+          "se": 0.0294,
+          "t": -1.0403,
+          "p": 0.2982
+        },
+        "x0": {
+          "coef": 0.5318,
+          "se": 0.0326,
+          "t": 16.3117,
+          "p": 0.0
+        },
+        "x1": {
+          "coef": 0.0942,
+          "se": 0.0273,
+          "t": 3.4502,
+          "p": 0.0006
+        },
+        "m0": {
+          "coef": 0.2055,
+          "se": 0.0306,
+          "t": 6.7128,
+          "p": 0.0
+        },
+        "m1": {
+          "coef": 0.0612,
+          "se": 0.0192,
+          "t": 3.1914,
+          "p": 0.0014
+        },
+        "eu": {
+          "coef": 0.2096,
+          "se": 0.0593,
+          "t": 3.5346,
+          "p": 0.0004
+        },
+        "r2": 0.3818,
+        "equal": {
+          "diff": 0.3592,
+          "t": 6.1042,
+          "p": 0.0
+        }
+      }
+    },
+    "paths": {
+      "AI crash": {
+        "index": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "EU_AI": [
+          -0.386,
+          -0.521,
+          -3.697,
+          -4.654,
+          -4.293,
+          -4.947,
+          -4.952,
+          -4.398
+        ],
+        "EU_CTRL": [
+          0.24,
+          0.105,
+          1.076,
+          1.453,
+          1.349,
+          1.479,
+          1.505,
+          1.261
+        ],
+        "SPREAD": [
+          -0.625,
+          -0.626,
+          -4.773,
+          -6.108,
+          -5.642,
+          -6.427,
+          -6.457,
+          -5.659
+        ],
+        "SPREAD_se": [
+          0.406,
+          0.522,
+          0.639,
+          0.736,
+          0.767,
+          0.845,
+          0.886,
+          0.783
+        ]
+      },
+      "AI rally": {
+        "index": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "EU_AI": [
+          -0.622,
+          -0.813,
+          1.019,
+          1.11,
+          0.971,
+          1.456,
+          0.593,
+          0.372
+        ],
+        "EU_CTRL": [
+          0.269,
+          0.47,
+          0.213,
+          0.195,
+          0.198,
+          0.007,
+          0.274,
+          0.609
+        ],
+        "SPREAD": [
+          -0.892,
+          -1.282,
+          0.806,
+          0.915,
+          0.773,
+          1.45,
+          0.319,
+          -0.237
+        ],
+        "SPREAD_se": [
+          0.555,
+          0.933,
+          0.913,
+          1.028,
+          1.106,
+          1.235,
+          1.316,
+          1.472
+        ]
+      },
+      "US market crash": {
+        "index": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "EU_AI": [
+          0.132,
+          0.284,
+          -0.68,
+          -0.235,
+          -0.414,
+          -0.488,
+          -0.236,
+          -0.645
+        ],
+        "EU_CTRL": [
+          0.058,
+          0.041,
+          0.373,
+          0.261,
+          0.598,
+          0.771,
+          0.829,
+          1.043
+        ],
+        "SPREAD": [
+          0.075,
+          0.243,
+          -1.053,
+          -0.495,
+          -1.012,
+          -1.258,
+          -1.065,
+          -1.689
+        ],
+        "SPREAD_se": [
+          0.301,
+          0.502,
+          0.724,
+          0.624,
+          0.515,
+          0.546,
+          0.56,
+          0.726
+        ]
+      }
+    },
+    "per_stock": {
+      "ai_negative": 14,
+      "ctrl_positive": 15,
+      "cyc_positive": 11
+    },
+    "deepseek_aix_rank": 18,
+    "liberation_spx_rank": 2,
+    "deepseek_spread_day10": -10.2214
+  },
+  "did": {
+    "comove": {
+      "delta": 0.1071,
+      "se": 0.0412,
+      "t": 2.5974,
+      "p": 0.0146,
+      "n": 720,
+      "firms": 30,
+      "pre_ai": 0.6916,
+      "pre_ctrl": 0.154,
+      "post_ai": 0.656,
+      "post_ctrl": 0.0113,
+      "p_twoway": 0.1187,
+      "p_collapsed": 0.0543,
+      "pre_slope": 0.0296,
+      "pre_slope_p": 0.0578
+    },
+    "comove_ai": {
+      "delta": 0.039,
+      "se": 0.0525,
+      "t": 0.7426,
+      "p": 0.4637,
+      "n": 720,
+      "firms": 30,
+      "pre_ai": 0.6147,
+      "pre_ctrl": -0.0586,
+      "post_ai": 0.5251,
+      "post_ctrl": -0.1873,
+      "p_twoway": 0.7553,
+      "p_collapsed": 0.681,
+      "pre_slope": 0.037,
+      "pre_slope_p": 0.432
+    },
+    "vol": {
+      "delta": 8.1903,
+      "se": 2.6263,
+      "t": 3.1185,
+      "p": 0.0041,
+      "n": 720,
+      "firms": 30,
+      "pre_ai": 36.4779,
+      "pre_ctrl": 21.2905,
+      "post_ai": 43.0934,
+      "post_ctrl": 19.7157,
+      "p_twoway": 0.0199,
+      "p_collapsed": 0.0066,
+      "pre_slope": 1.3942,
+      "pre_slope_p": 0.013
+    },
+    "break": {
+      "comove": {
+        "break": "2022Q2",
+        "sup_f": 12.1301,
+        "p": 0.0105,
+        "before": 0.487,
+        "after": 0.6411,
+        "chatgpt_f": 3.7049,
+        "crit": 8.5094,
+        "peaks": {
+          "2022Q2": 12.1301,
+          "2025Q3": 11.7203
+        },
+        "f_by_quarter": {
+          "2022Q1": 6.86,
+          "2022Q2": 12.13,
+          "2022Q3": 11.9,
+          "2022Q4": 3.93,
+          "2023Q1": 3.7,
+          "2023Q2": 1.48,
+          "2023Q3": 0.7,
+          "2023Q4": 0.51,
+          "2024Q1": 1.21,
+          "2024Q2": 0.66,
+          "2024Q3": 1.22,
+          "2024Q4": 2.81,
+          "2025Q1": 10.3,
+          "2025Q2": 6.04,
+          "2025Q3": 11.72,
+          "2025Q4": 4.15,
+          "2026Q1": 6.49
+        }
+      },
+      "comove_ai": {
+        "break": "2022Q2",
+        "sup_f": 3.574,
+        "p": 0.4385,
+        "before": 0.5611,
+        "after": 0.7357,
+        "chatgpt_f": 0.169,
+        "crit": 8.5094,
+        "peaks": {
+          "2022Q2": 3.574,
+          "2025Q1": 1.5119
+        },
+        "f_by_quarter": {
+          "2022Q1": 0.3,
+          "2022Q2": 3.57,
+          "2022Q3": 2.7,
+          "2022Q4": 0.11,
+          "2023Q1": 0.17,
+          "2023Q2": 0.09,
+          "2023Q3": 0.18,
+          "2023Q4": 0.0,
+          "2024Q1": 0.09,
+          "2024Q2": 0.06,
+          "2024Q3": 0.35,
+          "2024Q4": 0.64,
+          "2025Q1": 1.51,
+          "2025Q2": 1.17,
+          "2025Q3": 0.38,
+          "2025Q4": 0.18,
+          "2026Q1": 0.38
+        }
+      }
+    },
+    "levels_by_year": {
+      "ai": {
+        "2021": 0.592,
+        "2022": 0.791,
+        "2023": 0.682,
+        "2024": 0.526,
+        "2025": 0.737,
+        "2026": 0.679
+      },
+      "ctrl": {
+        "2021": 0.098,
+        "2022": 0.21,
+        "2023": 0.043,
+        "2024": 0.036,
+        "2025": 0.033,
+        "2026": -0.067
+      },
+      "cyc": {
+        "2021": 0.264,
+        "2022": 0.464,
+        "2023": 0.295,
+        "2024": 0.129,
+        "2025": 0.263,
+        "2026": 0.061
+      }
+    },
+    "dynamic": {
+      "2021Q1": -0.142,
+      "2021Q2": -0.167,
+      "2021Q3": -0.035,
+      "2021Q4": -0.015,
+      "2022Q1": -0.127,
+      "2022Q2": -0.049,
+      "2022Q3": 0.163,
+      "2022Q4": 0.0,
+      "2023Q1": 0.166,
+      "2023Q2": 0.121,
+      "2023Q3": 0.059,
+      "2023Q4": -0.128,
+      "2024Q1": 0.123,
+      "2024Q2": -0.068,
+      "2024Q3": -0.111,
+      "2024Q4": -0.323,
+      "2025Q1": 0.264,
+      "2025Q2": -0.099,
+      "2025Q3": 0.274,
+      "2025Q4": 0.04,
+      "2026Q1": 0.029,
+      "2026Q2": 0.081,
+      "2026Q3": 0.379,
+      "2026Q4": 0.16
+    }
+  },
+  "timing": {
+    "leadlag": {
+      "AI-linked − defensive | 2021–2026": {
+        "b0": 0.6462,
+        "b1": 0.1394,
+        "b2": 0.038,
+        "p0": 0.0,
+        "p1": 0.0001,
+        "p2": 0.2271,
+        "se0": 0.039,
+        "se1": 0.0348,
+        "se2": 0.0315,
+        "share": 0.8225,
+        "r2": 0.2404
+      },
+      "AI-linked − defensive | Before ChatGPT": {
+        "b0": 0.5032,
+        "b1": 0.1243,
+        "b2": -0.0164,
+        "p0": 0.0,
+        "p1": 0.0311,
+        "p2": 0.7603,
+        "se0": 0.0556,
+        "se1": 0.0576,
+        "se2": 0.0538,
+        "share": 0.8019,
+        "r2": 0.1672
+      },
+      "AI-linked − defensive | After ChatGPT": {
+        "b0": 0.6991,
+        "b1": 0.1382,
+        "b2": 0.0639,
+        "p0": 0.0,
+        "p1": 0.0011,
+        "p2": 0.0984,
+        "se0": 0.0467,
+        "se1": 0.0425,
+        "se2": 0.0386,
+        "share": 0.8349,
+        "r2": 0.2675
+      },
+      "EU AI-linked | 2021–2026": {
+        "b0": 0.5066,
+        "b1": 0.1725,
+        "b2": 0.0161,
+        "p0": 0.0,
+        "p1": 0.0,
+        "p2": 0.3292,
+        "se0": 0.037,
+        "se1": 0.0231,
+        "se2": 0.0165,
+        "share": 0.746,
+        "r2": 0.4217
+      },
+      "EU AI-linked | Before ChatGPT": {
+        "b0": 0.505,
+        "b1": 0.2202,
+        "b2": 0.0182,
+        "p0": 0.0,
+        "p1": 0.0,
+        "p2": 0.5695,
+        "se0": 0.0321,
+        "se1": 0.0297,
+        "se2": 0.032,
+        "share": 0.6964,
+        "r2": 0.4379
+      },
+      "EU AI-linked | After ChatGPT": {
+        "b0": 0.5085,
+        "b1": 0.1528,
+        "b2": 0.0163,
+        "p0": 0.0,
+        "p1": 0.0,
+        "p2": 0.4083,
+        "se0": 0.0515,
+        "se1": 0.0309,
+        "se2": 0.0198,
+        "share": 0.769,
+        "r2": 0.4175
+      }
+    },
+    "var": {
+      "granger US_AIX->SPREAD | 2021–2026": {
+        "F": 6.6448,
+        "p": 0.01,
+        "lags": 1
+      },
+      "granger SPREAD->US_AIX | 2021–2026": {
+        "F": 0.0622,
+        "p": 0.8031,
+        "lags": 1
+      },
+      "granger US_AIX->SPREAD | Before ChatGPT": {
+        "F": 0.7493,
+        "p": 0.3869,
+        "lags": 1
+      },
+      "granger SPREAD->US_AIX | Before ChatGPT": {
+        "F": 0.2148,
+        "p": 0.6431,
+        "lags": 1
+      },
+      "granger US_AIX->SPREAD | After ChatGPT": {
+        "F": 5.7688,
+        "p": 0.0164,
+        "lags": 1
+      },
+      "granger SPREAD->US_AIX | After ChatGPT": {
+        "F": 0.0361,
+        "p": 0.8493,
+        "lags": 1
+      }
+    },
+    "split": {
+      "Overnight (17:30–9:00) | t": {
+        "coef": 0.1185,
+        "se": 0.0252,
+        "p": 0.0
+      },
+      "Overnight (17:30–9:00) | t−1": {
+        "coef": 0.1165,
+        "se": 0.0223,
+        "p": 0.0
+      },
+      "Trading session (9:00–17:30) | t": {
+        "coef": 0.5175,
+        "se": 0.0335,
+        "p": 0.0
+      },
+      "Trading session (9:00–17:30) | t−1": {
+        "coef": 0.0166,
+        "se": 0.0316,
+        "p": 0.5981
+      }
+    }
+  },
+  "robustness": {
+    "loo": {
+      "comove": [
+        0.0848,
+        0.125
+      ],
+      "comove_ai": [
+        0.0226,
+        0.0722
+      ]
+    },
+    "event": [
+      {
+        "Specification": "Main specification",
+        "DeepSeek CAR (%)": -8.2408,
+        "DeepSeek t": -4.3387,
+        "Liberation Day CAR (%)": -1.9584,
+        "Liberation Day t": -1.0533,
+        "Nvidia slope": 0.1063,
+        "Nvidia t": 1.5001,
+        "Crash days CAR (%)": -5.478,
+        "Crash days t": -7.8374
+      },
+      {
+        "Specification": "Event window [0,0]",
+        "DeepSeek CAR (%)": -6.0312,
+        "DeepSeek t": -4.4907,
+        "Liberation Day CAR (%)": -3.983,
+        "Liberation Day t": -3.0295,
+        "Nvidia slope": 0.0998,
+        "Nvidia t": 3.0664,
+        "Crash days CAR (%)": NaN,
+        "Crash days t": NaN
+      },
+      {
+        "Specification": "Event window [−1,+1]",
+        "DeepSeek CAR (%)": -8.1358,
+        "DeepSeek t": -3.4974,
+        "Liberation Day CAR (%)": -2.0376,
+        "Liberation Day t": -0.8948,
+        "Nvidia slope": 0.1541,
+        "Nvidia t": 1.9427,
+        "Crash days CAR (%)": NaN,
+        "Crash days t": NaN
+      },
+      {
+        "Specification": "Event window [0,+2]",
+        "DeepSeek CAR (%)": -7.0816,
+        "DeepSeek t": -3.0443,
+        "Liberation Day CAR (%)": 3.0405,
+        "Liberation Day t": 1.3352,
+        "Nvidia slope": 0.1387,
+        "Nvidia t": 2.4209,
+        "Crash days CAR (%)": NaN,
+        "Crash days t": NaN
+      },
+      {
+        "Specification": "Event window [0,+5]",
+        "DeepSeek CAR (%)": -9.0025,
+        "DeepSeek t": -2.7365,
+        "Liberation Day CAR (%)": -1.3268,
+        "Liberation Day t": -0.412,
+        "Nvidia slope": 0.2273,
+        "Nvidia t": 1.9145,
+        "Crash days CAR (%)": NaN,
+        "Crash days t": NaN
+      },
+      {
+        "Specification": "Event window [−5,+5]",
+        "DeepSeek CAR (%)": -9.5131,
+        "DeepSeek t": -2.1357,
+        "Liberation Day CAR (%)": -7.4791,
+        "Liberation Day t": -1.7152,
+        "Nvidia slope": 0.3676,
+        "Nvidia t": 2.1351,
+        "Crash days CAR (%)": NaN,
+        "Crash days t": NaN
+      },
+      {
+        "Specification": "Estimation window 120 days",
+        "DeepSeek CAR (%)": -8.2774,
+        "DeepSeek t": -4.7596,
+        "Liberation Day CAR (%)": -2.3453,
+        "Liberation Day t": -1.3893,
+        "Nvidia slope": 0.1172,
+        "Nvidia t": 1.6808,
+        "Crash days CAR (%)": -5.6673,
+        "Crash days t": -7.8935
+      },
+      {
+        "Specification": "Constant-mean model",
+        "DeepSeek CAR (%)": -8.0697,
+        "DeepSeek t": -3.9417,
+        "Liberation Day CAR (%)": -8.3129,
+        "Liberation Day t": -4.1151,
+        "Nvidia slope": 0.1486,
+        "Nvidia t": 2.2805,
+        "Crash days CAR (%)": -5.9334,
+        "Crash days t": -8.3593
+      },
+      {
+        "Specification": "Returns in euros",
+        "DeepSeek CAR (%)": -8.3462,
+        "DeepSeek t": -4.3794,
+        "Liberation Day CAR (%)": -1.8918,
+        "Liberation Day t": -1.0142,
+        "Nvidia slope": 0.1083,
+        "Nvidia t": 1.5172,
+        "Crash days CAR (%)": -5.5151,
+        "Crash days t": -7.8619
+      },
+      {
+        "Specification": "Control: EU cyclical",
+        "DeepSeek CAR (%)": -6.9195,
+        "DeepSeek t": -4.1137,
+        "Liberation Day CAR (%)": -2.0767,
+        "Liberation Day t": -1.2345,
+        "Nvidia slope": 0.0718,
+        "Nvidia t": 1.1181,
+        "Crash days CAR (%)": -4.5158,
+        "Crash days t": -6.5548
+      },
+      {
+        "Specification": "Hand-picked groups",
+        "DeepSeek CAR (%)": -10.3772,
+        "DeepSeek t": -6.194,
+        "Liberation Day CAR (%)": -1.3373,
+        "Liberation Day t": -0.7924,
+        "Nvidia slope": 0.1099,
+        "Nvidia t": 1.7114,
+        "Crash days CAR (%)": -4.3173,
+        "Crash days t": -6.1492
+      },
+      {
+        "Specification": "DeepSeek dated 20 Jan (R1)",
+        "DeepSeek CAR (%)": 0.3906,
+        "DeepSeek t": 0.2029,
+        "Liberation Day CAR (%)": NaN,
+        "Liberation Day t": NaN,
+        "Nvidia slope": NaN,
+        "Nvidia t": NaN,
+        "Crash days CAR (%)": NaN,
+        "Crash days t": NaN
+      }
+    ],
+    "crash": [
+      {
+        "Crash days": "All crash days",
+        "N": 30,
+        "AR same day (%)": -4.1473,
+        "AR next day (%)": -1.3307,
+        "CAR 2 days (%)": -5.478,
+        "t (CAR)": -7.8374
+      },
+      {
+        "Crash days": "Without 2026",
+        "N": 11,
+        "AR same day (%)": -2.81,
+        "AR next day (%)": -0.4564,
+        "CAR 2 days (%)": -3.2664,
+        "t (CAR)": -4.1283
+      },
+      {
+        "Crash days": "Without named events (DeepSeek, tariffs, Nvidia earnings)",
+        "N": 29,
+        "AR same day (%)": -4.0823,
+        "AR next day (%)": -1.3005,
+        "CAR 2 days (%)": -5.3829,
+        "t (CAR)": -7.5101
+      },
+      {
+        "Crash days": "Without both",
+        "N": 10,
+        "AR same day (%)": -2.4879,
+        "AR next day (%)": -0.2815,
+        "CAR 2 days (%)": -2.7694,
+        "t (CAR)": -4.0691
+      }
+    ],
+    "placebo": [
+      {
+        "Event": "DeepSeek sell-off",
+        "Window": "Day 0",
+        "AI-linked − defensive (%)": -6.0312,
+        "Placebo days": 1222,
+        "Empirical p-value": 0.009,
+        "Rank (most negative = 1)": 10
+      },
+      {
+        "Event": "DeepSeek sell-off",
+        "Window": "[0,+1]",
+        "AI-linked − defensive (%)": -8.2408,
+        "Placebo days": 1222,
+        "Empirical p-value": 0.0106,
+        "Rank (most negative = 1)": 11
+      },
+      {
+        "Event": "Liberation Day tariffs",
+        "Window": "Day 0",
+        "AI-linked − defensive (%)": -3.983,
+        "Placebo days": 1222,
+        "Empirical p-value": 0.0319,
+        "Rank (most negative = 1)": 21
+      },
+      {
+        "Event": "Liberation Day tariffs",
+        "Window": "[0,+1]",
+        "AI-linked − defensive (%)": -1.9584,
+        "Placebo days": 1222,
+        "Empirical p-value": 0.3671,
+        "Rank (most negative = 1)": 218
+      }
+    ],
+    "did": [
+      {
+        "Specification": "Main specification",
+        "Co-movement δ": 0.1071,
+        "Co-movement p": "0.015 / 0.054",
+        "AI-specific δ": 0.039,
+        "AI-specific p": "0.464 / 0.681"
+      },
+      {
+        "Specification": "Monthly panel",
+        "Co-movement δ": 0.136,
+        "Co-movement p": "0.002 / 0.021",
+        "AI-specific δ": -0.0343,
+        "AI-specific p": "0.545 / 0.729"
+      },
+      {
+        "Specification": "Placebo break Jan 2022",
+        "Co-movement δ": 0.0864,
+        "Co-movement p": "0.148 / 0.176",
+        "AI-specific δ": 0.0363,
+        "AI-specific p": "0.652 / 0.828"
+      },
+      {
+        "Specification": "Break Jul 2023",
+        "Co-movement δ": 0.0572,
+        "Co-movement p": "0.101 / 0.401",
+        "AI-specific δ": 0.0413,
+        "AI-specific p": "0.418 / 0.672"
+      },
+      {
+        "Specification": "Break Jan 2025",
+        "Co-movement δ": 0.1745,
+        "Co-movement p": "0.001 / 0.001",
+        "AI-specific δ": 0.1599,
+        "AI-specific p": "0.006 / 0.219"
+      },
+      {
+        "Specification": "Control: EU cyclical",
+        "Co-movement δ": 0.1417,
+        "Co-movement p": "0.003 / 0.001",
+        "AI-specific δ": 0.123,
+        "AI-specific p": "0.059 / 0.160"
+      },
+      {
+        "Specification": "Hand-picked groups",
+        "Co-movement δ": 0.0825,
+        "Co-movement p": "0.071 / 0.183",
+        "AI-specific δ": -0.0694,
+        "AI-specific p": "0.467 / 0.647"
+      },
+      {
+        "Specification": "Returns winsorised 1 % / 99 %",
+        "Co-movement δ": 0.1368,
+        "Co-movement p": "0.003 / 0.041",
+        "AI-specific δ": 0.0472,
+        "AI-specific p": "0.364 / 0.599"
+      },
+      {
+        "Specification": "Returns in euros",
+        "Co-movement δ": 0.1075,
+        "Co-movement p": "0.015 / 0.050",
+        "AI-specific δ": 0.0401,
+        "AI-specific p": "0.432 / 0.673"
+      },
+      {
+        "Specification": "Leave one out: smallest δ",
+        "Co-movement δ": 0.0848,
+        "Co-movement p": NaN,
+        "AI-specific δ": 0.0226,
+        "AI-specific p": NaN
+      },
+      {
+        "Specification": "Leave one out: largest δ",
+        "Co-movement δ": 0.125,
+        "Co-movement p": NaN,
+        "AI-specific δ": 0.0722,
+        "AI-specific p": NaN
+      }
+    ]
+  }
+}

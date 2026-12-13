@@ -1,0 +1,7 @@
+Sample,Null hypothesis,Lags (BIC),F,p
+2021–2026,US AI-specific returns do not help predict the European spread,1,6.644795688372318,0.009993121799897373
+2021–2026,The European spread does not help predict US AI-specific returns,1,0.06218697700192384,0.8030896541645796
+Before ChatGPT,US AI-specific returns do not help predict the European spread,1,0.7493183375485575,0.3869111422723241
+Before ChatGPT,The European spread does not help predict US AI-specific returns,1,0.21484447655301525,0.643102961090075
+After ChatGPT,US AI-specific returns do not help predict the European spread,1,5.768819066007783,0.016405176069259952
+After ChatGPT,The European spread does not help predict US AI-specific returns,1,0.03613755439836361,0.8492513145102435

@@ -1,0 +1,46 @@
+[project]
+name = "enc-ad-project"
+version = "0.1.0"
+description = "US-Europe AI shock spillovers: event study, difference-in-differences and VAR (ENC-AFD seminar project)"
+readme = "README.md"
+authors = [
+    { name = "Nikolas Nosál", email = "nikolas.nosal@thermofisher.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "mystmd>=1.13.0",
+    "python-pptx>=1.0.2",
+    "seaborn>=0.13.2",
+    "statsmodels>=0.15.0",
+    "tqdm>=4.70.1",
+    "typer>=0.29.3",
+    "yfinance>=1.8.0",
+]
+
+[project.scripts]
+enc-ad-project = "enc_ad_project.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "plotly>=7.2.0",
+    "ruff>=0.17.6",
+    "ty>=1.2.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "NPY", "PD"]
+# E501: the formatter wraps what it can; the rest are labels and captions.
+# B008: typer options are function-call defaults by design. B905: zips pair
+# aligned columns or figure axes with fixed layout lists, truncation intended.
+# PD010/PD011: unstack and .values on dicts are clearer here.
+ignore = ["E501", "B008", "B905", "PD010", "PD011"]
