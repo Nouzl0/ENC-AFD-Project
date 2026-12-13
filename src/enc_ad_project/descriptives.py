@@ -51,26 +51,26 @@ def summary_table(d: Dataset) -> pd.DataFrame:
 
 def run(d: Dataset) -> dict:
     tab = summary_table(d)
+    shown = ["Group", "Period", "Return p.a. (%)", "Volatility p.a. (%)", "Worst day (%)",
+             "Best day (%)", "Weekly corr. with US AI"]  # fmt: skip
     R.save_table(
-        tab[tab["Period"] != "2021–2026"]
-        .drop(columns=["Days"])
-        .rename(
+        tab.loc[tab["Period"] != "2021–2026", shown].rename(
             columns={
-                "Volatility p.a. (%)": "Vol. p.a. (%)",
-                "Avg. firm volatility (%)": "Firm vol. (%)",
-                "Excess kurtosis": "Ex. kurt.",
-                "Skewness": "Skew",
-                "Weekly corr. with US AI": "Corr. with US AI",
-            }
-        ),  # fmt: skip
-        "descriptives",
-        {"Skew": 2, "Ex. kurt.": 1, "Corr. with US AI": 2}
-        | dict.fromkeys(
-            ["Return p.a. (%)", "Vol. p.a. (%)", "Firm vol. (%)", "Worst day (%)", "Best day (%)"],
-            1,
+                "Volatility p.a. (%)": "Volatility p.a. (%)",
+                "Weekly corr. with US AI": "Correlation with US AI",
+            }  # fmt: skip
         ),
-        caption="The group portfolios before and after ChatGPT. Returns and volatility are per year; the correlation uses weekly returns.",
+        "descriptives",
+        {"Correlation with US AI": 2}
+        | dict.fromkeys(
+            ["Return p.a. (%)", "Volatility p.a. (%)", "Worst day (%)", "Best day (%)"], 1
+        ),
+        caption=(
+            "The group portfolios before and after ChatGPT. Return and volatility are per year; "
+            "the correlation with US AI stocks uses weekly returns."
+        ),
     )
+    tab.to_csv(C.TAB_DIR / "descriptives_full.csv", index=False)  # with skewness, kurtosis
     P.cumulative({lab: 100 * (1 + d.in_sample(getattr(d, f)[c]).fillna(0)).cumprod()
                   for c, f, lab in SERIES})  # fmt: skip
     key = tab.set_index(["Group", "Period"])

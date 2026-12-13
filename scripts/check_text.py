@@ -12,9 +12,25 @@ import sys
 from count_ns import DOCS, chapters, main_text
 
 MAX_FORMULAS = 2
-JARGON = ["heteroskedastic", "identification", "dimson", "orthogonal", "idiosyncratic",
-          "furthermore", "moreover", "henceforth", "thereby", "whereby", "notwithstanding",
-          "aforementioned", "salient", "endogen", "exogen", "stochastic", "asymptotic"]
+JARGON = [
+    "heteroskedastic",
+    "identification",
+    "dimson",
+    "orthogonal",
+    "idiosyncratic",
+    "furthermore",
+    "moreover",
+    "henceforth",
+    "thereby",
+    "whereby",
+    "notwithstanding",
+    "aforementioned",
+    "salient",
+    "endogen",
+    "exogen",
+    "stochastic",
+    "asymptotic",
+]
 
 
 def sentences(text: str) -> list[str]:
@@ -36,8 +52,12 @@ def main() -> int:
     all_md = "".join(p.read_text(encoding="utf-8") for p in DOCS.glob("*.md"))
     labels = set(re.findall(r"^\((\S+)\)=", all_md, flags=re.M))
     labels |= set(re.findall(r":label:\s*(\S+)", all_md))
-    labels |= set(re.findall(r":label:\s*(\S+)", "".join(
-        p.read_text(encoding="utf-8") for p in (DOCS / "tables").glob("*.md"))))
+    labels |= set(
+        re.findall(
+            r":label:\s*(\S+)",
+            "".join(p.read_text(encoding="utf-8") for p in (DOCS / "tables").glob("*.md")),
+        )
+    )
     errors = warnings = 0
     formulas = 0
     for f in chapters():
@@ -62,6 +82,12 @@ def main() -> int:
             if w in low:
                 print(f"warn  {f.name}: jargon '{w}'")
                 warnings += 1
+    # every figure and table should be pointed to from the text, or nobody reads it
+    pointed = set(re.findall(r"\]\(#([\w-]+)\)", all_md))
+    for label in sorted(lab for lab in labels if lab.startswith(("fig-", "tbl-"))):
+        if label not in pointed:
+            print(f"warn  {label} is never referred to in the text")
+            warnings += 1
     if formulas > MAX_FORMULAS:
         print(f"ERROR {formulas} display formulas (max {MAX_FORMULAS})")
         errors += 1

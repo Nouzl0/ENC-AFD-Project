@@ -179,83 +179,91 @@ def deepseek_firms(ps: pd.DataFrame, col: str = "DeepSeek AR day 0 (%)") -> Path
 
 # ── H1: AI crash and rally days ───────────────────────────────────────────
 def shock_paths(paths: dict[str, pd.DataFrame], summ: pd.DataFrame) -> Path:
-    """Average CAR paths around AI crash days and AI rally days (H1).
+    """H1 in two pictures.
 
-    One panel per shock type, same y scale, so the asymmetry is visible; the
-    AI spread carries a 95 % band from the cross-event standard error.
+    (a) Average abnormal return of the three European groups around the AI
+    crash days, set to zero the day before, so the gap opens on day 0 and stays.
+    (b) The US AI-specific move and the two-day AI spread on crash and rally
+    days side by side: Europe follows the US down more than up.
     """
-    types = [("AI crash", "AI crash days"), ("AI rally", "AI rally days")]
-    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.7), sharey=True)
-    for i, (ax, (typ, name)) in enumerate(zip(axes, types)):
-        g = paths[typ]
-        ax.axvspan(-0.5, 1.5, color="#f3f3f3", lw=0, zorder=0)
-        for c, lab in PANEL_GROUPS:
-            ax.plot(g.index, g[c], color=COLORS[lab], lw=1.1, label=lab, marker="o", ms=2.5)
-        half = 1.96 * g["SPREAD_se"]
-        ax.fill_between(
-            g.index, g["SPREAD"] - half, g["SPREAD"] + half, color=BAND, alpha=0.6, lw=0
-        )
-        ax.plot(g.index, g["SPREAD"], color=SPREAD, lw=1.8, label=SPREAD_LABEL)
-        row = summ[(summ["Days"] == name) & (summ["Portfolio"] == SPREAD_LABEL)].iloc[0]
-        us = row["US AI-specific (%)"]
-        ax.set_title(f"({'ab'[i]}) {row['N']} {name} (US AI-specific {num(us, 1)} %)")
-        ax.axhline(0, color=AXIS, lw=0.6)
-        ax.set_xticks(range(-2, 6))
-        ax.set_xlabel("European trading days after the US shock")
-    axes[0].set_ylabel("Mean cumulative abnormal return (%)")
-    axes[1].legend(loc="lower left", fontsize=7)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL_W, 2.7), gridspec_kw={"width_ratios": [1.45, 1]})
+    g = paths["AI crash"]
+    g = g - g.loc[-1]  # cumulate from the shock day
+    g = g.loc[-1:]
+    a.axvspan(-0.5, 1.5, color="#f3f3f3", lw=0, zorder=0)
+    a.annotate("shock day and the day after", (0.5, 1.0), xycoords=("data", "axes fraction"),
+               xytext=(0, -2), textcoords="offset points", ha="center", va="top", fontsize=6.5,
+               color=INK2)  # fmt: skip
+    for c, lab in [("EU_CTRL", C.EU_CTRL), ("EU_CYC", C.EU_CYC), ("EU_AI", C.EU_AI)]:
+        a.plot(g.index, g[c], color=COLORS[lab], lw=1.4, marker="o", ms=2.8, label=lab)
+    a.axhline(0, color=AXIS, lw=0.6)
+    a.set_xticks(range(-1, 6), ["day\nbefore", "0", "1", "2", "3", "4", "5"])
+    a.set_xlim(-1.2, 6.6)
+    a.set_ylim(min(g["EU_AI"].min(), -4.5) - 0.4, 2.2)
+    for c, lab in [("EU_CTRL", C.EU_CTRL), ("EU_CYC", C.EU_CYC), ("EU_AI", C.EU_AI)]:
+        v = g[c].iloc[-1]
+        a.annotate(f"{lab.removeprefix('EU ')} {num(v, 1)} %", (5, v), xytext=(4, 0),
+                   textcoords="offset points", va="center", fontsize=7)  # fmt: skip
+    a.set_xlabel("European trading days after a US AI crash")
+    a.set_ylabel("Abnormal return since the day before (%)")
+    a.set_title("(a) AI suppliers fall, defensive stocks rise")
+    a.legend(loc="center right", bbox_to_anchor=(1.0, 0.42), fontsize=7)
+
+    rows = {n: summ[(summ["Days"] == n) & (summ["Portfolio"] == SPREAD_LABEL)].iloc[0]
+            for n in ("AI crash days", "AI rally days")}  # fmt: skip
+    xs = np.arange(2)
+    us = [rows[n]["US AI-specific (%)"] for n in rows]
+    eu = [rows[n]["_car"] for n in rows]
+    w = 0.36
+    b.bar(xs - w / 2 - 0.02, us, w, color=COLORS[C.US_AI], label="US AI stocks (AI-specific)")
+    b.bar(xs + w / 2 + 0.02, eu, w, color=SPREAD, label="Europe: AI spread")
+    for x, v in [*zip(xs - w / 2 - 0.02, us), *zip(xs + w / 2 + 0.02, eu)]:
+        b.annotate(f"{'+' if v > 0 else ''}{num(v, 1)}", (x, v), xytext=(0, 3 if v > 0 else -3),
+                   textcoords="offset points", ha="center", va="bottom" if v > 0 else "top",
+                   fontsize=7)  # fmt: skip
+    b.axhline(0, color=AXIS, lw=0.6)
+    b.set_xticks(xs, [f"{rows[n]['N']} {n}" for n in rows])
+    b.set_ylim(min(eu + us) - 1.6, max(eu + us) + 2.4)
+    b.set_ylabel("Two-day move (%)")
+    b.set_title("(b) Europe follows down more than up")
+    b.legend(loc="upper left", fontsize=7)
     return save(fig, "h1_shock_paths")
 
 
 # ── H2: co-movement over time ─────────────────────────────────────────────
 def did_h2(levels: pd.DataFrame, dyn: pd.DataFrame, gap: pd.Series, brk: dict) -> Path:
-    """(a) Co-movement with US AI by group and quarter. (b) DiD coefficients with
-    the break estimated by the sup-F test and the mean before and after it."""
+    """H2: beta of each European group on US AI by half-year, with the average
+    before and after ChatGPT (dashed). The AI suppliers' line stays flat; the
+    other groups drift down. ``dyn``, ``gap`` and ``brk`` are kept for callers;
+    the break test is reported in the text and the appendix table."""
 
-    def mid(periods):
-        return pd.DatetimeIndex([q.start_time + (q.end_time - q.start_time) / 2 for q in periods])
-
-    fig, (a, b) = plt.subplots(2, 1, figsize=(FULL_W, 4.6), sharex=True,
-                               gridspec_kw={"height_ratios": [1.1, 1]})  # fmt: skip
-    x = mid(levels.index)
-    for c, lab in [("ai", C.EU_AI), ("ctrl", C.EU_CTRL), ("cyc", C.EU_CYC)]:
-        a.plot(x, levels[c], color=COLORS[lab], lw=1.3, marker="o", ms=2.5, label=lab)
-        end_label(a, x[-1], levels[c].iloc[-1], lab.removeprefix("EU "))
-    a.axhline(0, color=AXIS, lw=0.6)
-    a.set_ylabel("Dimson beta on US AI\n(firm average)")
-    a.set_title("(a) Co-movement with US AI chip stocks, by group and quarter")
-
-    is_base = (dyn["period"] == pd.Period("2022Q4", "Q")).to_numpy()
-    xd = mid(dyn["period"])
-    b.vlines(xd[~is_base], dyn["lo"][~is_base], dyn["hi"][~is_base], color=MARK, lw=1.0)
-    b.scatter(xd[~is_base], dyn["coef"][~is_base], s=14, color=SPREAD, zorder=3)
-    b.scatter(
-        xd[is_base],
-        dyn["coef"][is_base],
-        s=16,
-        facecolor="white",
-        edgecolor=SPREAD,
-        lw=0.9,
-        zorder=3,
-    )
-    # breaks: the largest F before and after ChatGPT, if above the 5 % critical value
-    breaks = sorted(pd.Period(q, "Q") for q, f in brk["peaks"].items() if f > brk["crit"])
-    edges = [dyn["period"].iloc[0], *breaks, dyn["period"].iloc[-1] + 1]
-    for lo, hi in zip(edges[:-1], edges[1:]):
-        m = ((dyn["period"] >= lo) & (dyn["period"] < hi)).to_numpy()
-        b.hlines(dyn["coef"][m].mean(), lo.start_time, (hi - 1).end_time, color=SPREAD, lw=1.0,
-                 ls=(0, (4, 2)))  # fmt: skip
-    for q in breaks:
-        b.axvline(q.start_time, color=SPREAD, lw=0.8)
-        b.annotate(f"break {q}\nF = {num(brk['peaks'][str(q)], 1)}", (q.start_time, 1.0),
-                   xycoords=("data", "axes fraction"), xytext=(3, -2), textcoords="offset points",
-                   ha="left", va="top", fontsize=7)  # fmt: skip
-    b.axhline(0, color=AXIS, lw=0.6)
-    b.set_ylabel("AI-linked − defensive gap\nrelative to 2022Q4")
-    b.set_title("(b) AI-linked − defensive gap by quarter (95 % intervals)")
-    for ax in (a, b):
-        event_lines(ax, EVENT_MARKERS[:1], labels=ax is a, left=())
-    date_axis(b, pad_days=150)
+    # half-years smooth the noisy quarterly betas; ChatGPT (30 Nov 2022) falls
+    # at the end of 2022H2, so the halves split cleanly into before and after
+    key = pd.Index([q.year + 0.5 * (q.quarter > 2) for q in levels.index])
+    half = levels.groupby(key).mean()
+    x = pd.DatetimeIndex([pd.Timestamp(int(k), 4 if k == int(k) else 10, 1) for k in half.index])
+    post = x >= C.CHATGPT
+    fig, ax = plt.subplots(figsize=(FULL_W, 2.9))
+    ax.axvspan(C.SAMPLE_START, C.CHATGPT, color="#f3f3f3", lw=0, zorder=0)
+    labels = []
+    for c, lab in [("ai", C.EU_AI), ("cyc", C.EU_CYC), ("ctrl", C.EU_CTRL)]:
+        ax.plot(x, half[c], color=COLORS[lab], lw=1.4, marker="o", ms=3, label=lab)
+        pre_m, post_m = half[c][~post].mean(), half[c][post].mean()
+        ax.hlines(pre_m, C.SAMPLE_START, C.CHATGPT, color=COLORS[lab], lw=0.9, ls=(0, (4, 2)))
+        ax.hlines(post_m, C.CHATGPT, C.SAMPLE_END, color=COLORS[lab], lw=0.9, ls=(0, (4, 2)))
+        labels.append((C.SAMPLE_END, post_m,
+                       f"{lab.removeprefix('EU ')}: {num(pre_m, 2)} → {num(post_m, 2)}"))  # fmt: skip
+    ax.axhline(0, color=AXIS, lw=0.6)
+    ax.axvline(C.CHATGPT, color=MARK, lw=0.6)
+    ax.annotate("before ChatGPT", (C.SAMPLE_START, 1.0), xycoords=("data", "axes fraction"),
+                xytext=(4, -2), textcoords="offset points", va="top", fontsize=7, color=INK2)  # fmt: skip
+    ax.annotate("after ChatGPT", (C.CHATGPT, 1.0), xycoords=("data", "axes fraction"),
+                xytext=(4, -2), textcoords="offset points", va="top", fontsize=7, color=INK2)  # fmt: skip
+    ax.set_ylim(-0.25, 1.0)
+    date_axis(ax)
+    end_labels(ax, labels, min_gap=0.09)
+    ax.set_ylabel("Move per 1 % move of US AI\n(beta, firm average)")
+    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.93), ncols=3, fontsize=7)
     return save(fig, "h2_comovement")
 
 
@@ -291,49 +299,75 @@ def ai_or_market(long: pd.DataFrame, reg: dict) -> Path:
     a.set_xticks([0, 1], ["AI crash\ndays", "US market\ncrash days"])
     a.set_xlim(-0.5, 1.95)
     a.axhline(0, color=AXIS, lw=0.6)
-    a.set_ylabel(f"{SPREAD_LABEL}, CAR over\nthe same and next day (%)")
-    a.set_title("(a) Shock days")
+    a.set_ylabel(f"{SPREAD_LABEL},\ntwo-day abnormal return (%)")
+    a.set_title("(a) AI crashes hurt, market crashes do not")
 
-    ys = np.arange(len(REG_ROWS))
-    for y, lab, off, filled, marker in [("SPREAD", SPREAD_LABEL, -0.13, True, "o"),
-                                          ("SPREAD_CYC", SPREAD_CYC_LABEL, 0.13, False, "s")]:  # fmt: skip
-        r = reg[y]
-        point_ranges(b, ys + off, [r[k]["coef"] for k, _ in REG_ROWS], [r[k]["se"] for k, _ in REG_ROWS],
-                     lab, filled, marker, horizontal=True)  # fmt: skip
-    b.set_yticks(ys, [lab for _, lab in REG_ROWS])
-    b.set_ylim(len(ys) - 0.5, -0.5)
-    b.axvline(0, color=AXIS, lw=0.6)
-    b.grid(axis="y", visible=False)
-    b.grid(axis="x", visible=True)
-    b.set_xlabel("Slope (pp per 1 pp US move)")
-    b.set_title("(b) Slopes by part of the US move")
-    b.legend(loc="lower right", fontsize=7)
+    r = reg["SPREAD"]
+    parts = [("AI-specific\nmove", "x0", "x1"), ("Whole-market\nmove", "m0", "m1")]
+    xs = np.arange(len(parts))
+    same = np.array([r[k0]["coef"] for _, k0, _ in parts])
+    nxt = np.array([r[k1]["coef"] for _, _, k1 in parts])
+    b.bar(xs, same, 0.5, color=SPREAD, label="same day")
+    b.bar(xs, nxt, 0.5, bottom=same, color=MARK, label="next day")
+    for x, s_, n_ in zip(xs, same, nxt):
+        b.annotate(num(s_ + n_, 2), (x, s_ + n_), xytext=(0, 3), textcoords="offset points",
+                   ha="center", va="bottom", fontsize=7.5, fontweight="bold")  # fmt: skip
+    b.set_xticks(xs, [p[0] for p in parts])
+    b.set_xlim(-0.6, 1.6)
+    b.set_ylim(0, 0.95)
+    b.axhline(0, color=AXIS, lw=0.6)
+    b.set_ylabel("Move of the AI spread (%)\nper 1 % US AI move")
+    b.set_title("(b) AI news passes on twice as much")
+    b.legend(loc="upper right", fontsize=7)
     return save(fig, "h3_ai_or_market")
 
 
 # ── H4: timing ────────────────────────────────────────────────────────────
-def timing(ll: dict[str, pd.DataFrame], split: pd.DataFrame) -> Path:
-    """(a) Lead-lag slopes before / after ChatGPT. (b) The same-day and
-    previous-day responses split into the European overnight and session parts."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL_W, 2.5), sharey=True)
-    lags = np.arange(3)
-    for (sample, g), off, filled in zip(ll.items(), (-0.12, 0.12), (False, True)):
-        point_ranges(a, lags + off, g["coef"], g["se"], sample, filled)
-    a.set_xticks(lags, ["US day t", "US day t−1", "US day t−2"])
-    a.set_xlim(-0.5, 2.5)
-    a.set_ylabel("Response of the AI spread (pp)\nto a 1 pp AI-specific US move")
-    a.set_title("(a) Lead–lag slopes")
-    pos = np.arange(2)
-    for (part, g), off, filled, marker in zip(split.groupby("part", sort=False), (-0.12, 0.12),
-                                              (False, True), "so"):  # fmt: skip
-        g = g.set_index("us_day").loc[["t", "t−1"]]
-        point_ranges(b, pos + off, g["coef"], g["se"], part, filled, marker)
-    b.set_xticks(pos, ["US day t", "US day t−1"])
-    b.set_xlim(-0.5, 1.5)
-    b.set_title("(b) Overnight vs European session")
-    for ax in (a, b):
-        ax.axhline(0, color=AXIS, lw=0.6)
-        ax.legend(loc="upper right", fontsize=7)
+def timing(split: pd.DataFrame, two_days: float) -> Path:
+    """H4 on a clock: the cumulative reaction of the AI spread to a 1 % AI-specific
+    US move, step by step through European opening hours (CET).
+
+    The US day runs from the previous US close (22:00) to 22:00. Europe can
+    react overnight (priced at its 9:00 open), during its session (9:00-17:30),
+    at the next open, and in the next session. ``two_days`` is the slope two
+    days later from the lead-lag regression.
+    """
+    c = {(r.part.split(" ")[0], r.us_day): r.coef for r in split.itertuples()}
+    steps = [c[("Overnight", "t")], c[("Trading", "t")], c[("Overnight", "t−1")],
+             c[("Trading", "t−1")], two_days]  # fmt: skip
+    cum = np.cumsum(steps)
+    # x is hours from midnight of the US day: Europe trades 9-17.5, 33-41.5 and 57-65.5
+    ys = [0, cum[0], cum[1], cum[2], cum[3], cum[4]]
+    fig, ax = plt.subplots(figsize=(FULL_W, 2.6))
+    for d0 in (0, 24, 48):
+        ax.axvspan(d0 + 9, d0 + 17.5, color="#ececec", lw=0, zorder=0)
+    ax.axvspan(15.5, 22, color=COLORS[C.US_AI], alpha=0.13, lw=0, zorder=0)
+    ax.annotate("US\ntrades", (18.75, 0.03), xycoords=("data", "axes fraction"), ha="center",
+                va="bottom", fontsize=6.5, color=INK2)  # fmt: skip
+    # overnight jumps are flat until the open, the session moves are drawn as ramps
+    px = [-6.5, 9, 9, 17.5, 33, 33, 41.5, 65.5]
+    py = [0, 0, ys[1], ys[2], ys[2], ys[3], ys[4], ys[5]]
+    ax.plot(px, py, color=SPREAD, lw=1.8)
+    total = cum[-1]
+    notes = [(9, ys[1], f"overnight\n+{num(steps[0], 2)}", (-4, 6), "right"),
+             (17.5, ys[2], f"European session\n+{num(steps[1], 2)}", (-4, 4), "right"),
+             (33, ys[3], f"next open +{num(steps[2], 2)}", (-4, 4), "right"),
+             (41.5, ys[4], f"next session +{num(steps[3], 2)}", (0, 6), "left"),
+             (65.5, ys[5], f"two days later\n{'+' if steps[4] >= 0 else ''}{num(steps[4], 2)}",
+              (0, -16), "right")]  # fmt: skip
+    for x, y, t, off, ha in notes:
+        ax.scatter([x], [y], s=16, color=SPREAD, zorder=3)
+        ax.annotate(t, (x, y), xytext=off, textcoords="offset points", ha=ha, fontsize=7)
+    for d0, name in [(0, "Day of the US move"), (24, "Next day"), (48, "Two days later")]:
+        ax.annotate(name, (d0 + 13.25, 1.0), xycoords=("data", "axes fraction"), ha="center",
+                    va="top", fontsize=7, color=INK2, xytext=(0, -2), textcoords="offset points")  # fmt: skip
+    ax.set_xticks([9, 17.5, 33, 41.5, 57, 65.5],
+                  ["9:00", "17:30", "9:00", "17:30", "9:00", "17:30"])  # fmt: skip
+    ax.set_xlim(-6.5, 68)
+    ax.set_ylim(-0.08, total * 1.25)
+    ax.axhline(0, color=AXIS, lw=0.6)
+    ax.set_ylabel("Cumulative move of the AI\nspread per 1 % US move (%)")
+    ax.set_xlabel("European time (CET); grey: Europe trades, blue: US trades")
     return save(fig, "h4_timing")
 
 
@@ -356,12 +390,14 @@ def placebo(pl: pd.DataFrame, events: dict[str, tuple[float, str]]) -> Path:
                     xytext=(4 if side == "left" else -4, 0), textcoords="offset points",
                     ha=side, va="top", fontsize=7.5,
                     bbox={"boxstyle": "square,pad=0.15", "fc": "white", "ec": "none"})  # fmt: skip
-    ax.set_xlabel(f"{SPREAD_LABEL} CAR [0,+1] (%)")
+    ax.set_xlabel(f"Two-day abnormal return of the AI spread ({SPREAD_LABEL}, %)")
     ax.set_ylabel("Number of days")
     return save(fig, "placebo_distribution")
 
 
-def forest(panels: dict[str, pd.DataFrame], name: str, xlabel: str, ranges=None) -> Path:
+def forest(
+    panels: dict[str, pd.DataFrame], name: str, xlabel: str, ranges=None, width: float = 1.0
+) -> Path:
     """Estimates across specifications, one row each, main specification filled.
 
     ``panels`` maps a title to a frame with Specification, est and se;
@@ -369,10 +405,10 @@ def forest(panels: dict[str, pd.DataFrame], name: str, xlabel: str, ranges=None)
     extra last row (leave-one-out).
     """
     first = next(iter(panels.values()))
-    labels = list(first["Specification"]) + (["Leave one firm out (range)"] if ranges else [])
-    fig, axes = plt.subplots(1, len(panels), figsize=(FULL_W, 0.3 + 0.22 * len(labels)),
-                             sharey=True)  # fmt: skip
-    for ax, (title, g) in zip(axes, panels.items()):
+    labels = list(first["Specification"]) + (["Leaving out one firm (range)"] if ranges else [])
+    fig, axes = plt.subplots(1, len(panels), figsize=(FULL_W * width, 0.45 + 0.22 * len(labels)),
+                             sharey=True, squeeze=False)  # fmt: skip
+    for ax, (title, g) in zip(axes[0], panels.items()):
         ys = np.arange(len(g))
         ok = g["est"].notna().to_numpy()
         for row, filled in [(ys == 0, True), (ys > 0, False)]:
@@ -386,5 +422,5 @@ def forest(panels: dict[str, pd.DataFrame], name: str, xlabel: str, ranges=None)
         ax.grid(axis="y", visible=False)
         ax.grid(axis="x", visible=True)
         ax.set_title(title)
-        ax.set_xlabel(xlabel)
+    fig.supxlabel(xlabel, fontsize=8, color=INK2)
     return save(fig, name)

@@ -54,6 +54,6 @@ uv run enc-ad-project download                           # refresh the cached da
 
 `uv run ruff format src`, `uv run ruff check src` and `uv run ty check src` (dev dependencies: ruff, ty, jupyter, plotly).
 
-Text checks for the paper: `python scripts/count_ns.py` (length in normostrany, main text only), `python scripts/check_text.py` (long sentences, jargon, citations, broken links) and `bash scripts/build_pdf.sh` (PDF plus page previews in `docs/_build/pages/`).
+Text checks for the paper: `python scripts/count_ns.py` (length in normostrany, main text only), `python scripts/check_text.py` (long sentences, jargon, citations, broken links, figures never referred to), `python scripts/check_numbers.py` (every number in the text is a computed result) and `bash scripts/build_pdf.sh` (PDF plus page previews in `docs/_build/pages/`).
 
 Build the paper from `docs/` with `uv run myst start` (website) or `uv run myst build --pdf` (needs [Typst](https://typst.app)).

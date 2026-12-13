@@ -46,7 +46,7 @@ def day_lists(d: Dataset) -> str:
     days = ES.shock_days(d)
     rules = {
         "AI crash": "the 2 % of US trading days with the lowest AI-specific US return (US AI minus beta × S&P 500)",
-        "AI rally": "the 2 % of days with the highest AI-specific US return",
+        "AI rally": "the 2 % of days with the highest AI-specific US return. This can include days when the market fell, if US AI stocks fell much less than usual, such as 4 April 2025",
         "US market crash": "the 2 % of days with the lowest S&P 500 return, among the days that are not AI crash or rally days",
     }  # fmt: skip
     out = [f"**{t} days** ({(days['type'] == t).sum()}), {r}: {_dates(days.loc[days['type'] == t, 'date'])}."
@@ -65,7 +65,7 @@ def h2_verdict(co: dict, brk: dict) -> str:
 
 
 def shifts(brk: dict) -> str:
-    return " and ".join(q for q, f in brk["peaks"].items() if f > brk["crit"])
+    return " and ".join(f"{q[-2:]} {q[:4]}" for q, f in brk["peaks"].items() if f > brk["crit"])
 
 
 def hypothesis_table(k: dict) -> pd.DataFrame:
@@ -83,19 +83,19 @@ def hypothesis_table(k: dict) -> pd.DataFrame:
     mk = reg["m0"]["coef"] + reg["m1"]["coef"]
     share = ll["share"]  # same-day slope / (same-day + next-day slope)
     rows = [
-        ("H1. When US AI stocks crash, do European AI suppliers crash too?",
+        ("(1) When US AI stocks crash, do European AI suppliers crash too?",
          "Yes" if crash["_t"] < -1.96 and ds["t"] < -1.96 else "No",
          f"{num(crash['_car'], 1)} % on {crash['N']} AI crash days and {num(ds['car'], 1)} % on DeepSeek day "
          f"(vs defensive stocks, two days); crashes pass on {num(asym['crash'] / asym['rally'], 1)}× more than rallies"),
-        ("H2. Did they start moving more like US AI stocks after ChatGPT?",
+        ("(2) Did they start moving more like US AI stocks after ChatGPT?",
          h2_verdict(co, brk),
          f"beta of AI-linked firms {num(co['pre_ai'], 2)} before and {num(co['post_ai'], 2)} after; "
-         f"the gap grew only because defensive firms decoupled; it shifted in {shifts(brk)}"),
-        ("H3. Is it about AI, or any big US shock?",
+         f"the gap grew only because defensive firms decoupled; it shifted in {shifts(brk)}, not at ChatGPT"),
+        ("(3) Is it about AI, or any big US shock?",
          "AI" if reg["equal"]["p"] < 0.05 and ai > mk else "Any shock",
          f"{num(ai, 2)} per 1 % AI-specific US move vs {num(mk, 2)} per 1 % market move; "
          f"{num(mkt['_car'], 1)} % on {mkt['N']} US market crash days"),
-        ("H4. Same day or one day later?",
+        ("(4) Does Europe react on the same day or later?",
          "Mostly same day" if ll["b0"] > ll["b1"] else "Next day",
          f"{num(100 * share, 0)} % on the same day, the rest at the next morning's open"),
     ]  # fmt: skip

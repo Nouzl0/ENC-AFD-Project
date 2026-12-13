@@ -17,6 +17,11 @@ US trading days selected by the rules in [](#data). Europe reacts on the same da
 
 ## Tables
 
+:::{figure} figures/placebo_distribution.svg
+:label: fig-placebo
+Two-day abnormal return of the AI spread on 1,222 ordinary days, with DeepSeek day and Liberation Day marked.
+:::
+
 ```{include} tables/descriptives.md
 ```
 
@@ -28,8 +33,3 @@ US trading days selected by the rules in [](#data). Europe reacts on the same da
 
 ```{include} tables/placebo.md
 ```
-
-:::{figure} figures/placebo_distribution.svg
-:label: fig-placebo
-Two-day abnormal return of the AI spread on 1,222 ordinary days, with DeepSeek day and Liberation Day marked.
-:::

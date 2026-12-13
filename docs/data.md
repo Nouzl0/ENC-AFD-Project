@@ -18,7 +18,7 @@ The firms are not picked by hand. Each group is defined by industry and holds th
 
 Each group is an equal-weighted portfolio. The main measure is the *AI spread*: the return of the AI-linked group minus the defensive group. Anything that moves all European stocks cancels out in this difference. All firms are listed in the [appendix](#appendix).
 
-[](#fig-cumulative) shows how differently the groups performed. US AI stocks grew almost five times, mostly after ChatGPT. European AI suppliers and defensive stocks roughly doubled, and cyclical stocks grew least. The appendix has a full table of returns, volatility and correlations.
+[](#fig-cumulative) shows how differently the groups performed. US AI stocks grew almost five times, mostly after ChatGPT. European AI suppliers and defensive stocks roughly doubled, and cyclical stocks grew least. [](#tbl-descriptives) in the appendix gives their returns, volatility and correlations.
 
 :::{figure} figures/cumulative_returns.svg
 :label: fig-cumulative

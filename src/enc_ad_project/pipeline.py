@@ -48,5 +48,5 @@ def run(refresh: bool = False) -> dict:
 def summary(k: dict) -> str:
     """The answers to the four questions, one per line."""
     tab = appendix.hypothesis_table(k)
-    return "\n".join(f"{q.split('.')[0]}: {a} | {e}" for q, a, e in
+    return "\n".join(f"{q.split(')')[0].strip('(')}: {a} | {e}" for q, a, e in
                      zip(tab["Question"], tab["Answer"], tab["Main evidence"]))  # fmt: skip

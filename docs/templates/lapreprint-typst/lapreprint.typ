@@ -172,6 +172,12 @@
   set math.equation(numbering: "(1)")
   show math.equation: set block(spacing: 1em)
 
+  // Let image figures float to the top or bottom of a page, so a figure that does
+  // not fit leaves no half-empty page behind it.
+  show figure.where(kind: "figure"): set figure(placement: auto)
+  // Keep each table on one page (MyST makes figures breakable by default).
+  show figure.where(kind: "table"): it => block(breakable: false, it)
+
   // Configure lists.
   set enum(indent: 10pt, body-indent: 9pt)
   set list(indent: 10pt, body-indent: 9pt)

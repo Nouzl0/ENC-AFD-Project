@@ -133,6 +133,27 @@ def placebo(d: Dataset, pl: pd.DataFrame) -> pd.DataFrame:
 # ── 3. Difference-in-differences ──────────────────────────────────────────
 DID_LABELS = {"comove": "Co-movement", "comove_ai": "AI-specific"}
 
+# plain row names for the figures (the CSV tables keep the technical names)
+PLAIN = {
+    "Main specification": "Main version",
+    "Event window [0,0]": "Shock day only",
+    "Event window [−1,+1]": "Day before to day after",
+    "Event window [0,+2]": "Three days",
+    "Event window [0,+5]": "One week",
+    "Event window [−5,+5]": "Week before to week after",
+    "Estimation window 120 days": "Normal moves from 120 days, not 250",
+    "Constant-mean model": "Model without the market",
+    "Returns in euros": "Returns in euros",
+    "Control: EU cyclical": "Cyclical instead of defensive",
+    "Hand-picked groups": "Hand-picked firms",
+    "DeepSeek dated 20 Jan (R1)": "DeepSeek dated 20 January",
+    "Monthly panel": "Monthly instead of quarterly",
+    "Placebo break Jan 2022": "Fake break: January 2022",
+    "Break Jul 2023": "Break: July 2023",
+    "Break Jan 2025": "Break: January 2025",
+    "Returns winsorised 1 % / 99 %": "Extreme days trimmed",
+}
+
 
 def _did_row(name: str, p: pd.DataFrame, control: str = "ctrl") -> dict:
     """Firm-clustered δ, "firm / collapsed" p-values, and the se (for the figure only)."""
@@ -202,16 +223,21 @@ def run(d: Dataset) -> dict:
     dr, key = did_robustness(d, v)
     panels = {"DeepSeek": "DeepSeek day", "Liberation Day": "Liberation Day",
               "Crash days": "AI crash days"}  # fmt: skip
-    P.forest({t: pd.DataFrame({"Specification": ev["Specification"], "est": ev[f"{c} CAR (%)"],
+    spec = ev["Specification"].map(lambda x: PLAIN.get(x, x))
+    P.forest({t: pd.DataFrame({"Specification": spec, "est": ev[f"{c} CAR (%)"],
                                "se": (ev[f"{c} CAR (%)"] / ev[f"{c} t"]).abs()})
-              for c, t in panels.items()}, "robustness_event", "CAR (%)")  # fmt: skip
+              for c, t in panels.items()}, "robustness_event", "Abnormal return of the AI spread (%)")  # fmt: skip
     main = dr[~dr["Specification"].str.startswith("Leave one out")]
-    titles = {"Co-movement": "Co-movement", "AI-specific": "AI-specific co-movement"}  # fmt: skip
-    P.forest({t: pd.DataFrame({"Specification": main["Specification"], "est": main[f"{lab} δ"],
-                               "se": main[f"_{lab} se"]}).reset_index(drop=True)
-              for lab, t in titles.items()}, "robustness_did", "δ",
-             ranges={titles[DID_LABELS[y]]: r for y, r in key["loo"].items()})  # fmt: skip
+    title = "Change in the gap after the break date"
+    did_plain = PLAIN | {"Main specification": "Main version (break at ChatGPT)"}
+    P.forest({title: pd.DataFrame({"Specification": main["Specification"].map(lambda x: did_plain.get(x, x)),
+                                   "est": main["Co-movement δ"],
+                                   "se": main["_Co-movement se"]}).reset_index(drop=True)},
+             "robustness_did", "Change in the gap in beta (AI-linked − defensive)",
+             ranges={title: key["loo"]["comove"]}, width=0.62)  # fmt: skip
     dr = dr.drop(columns=[c for c in dr if c.startswith("_")])
     R.save_table(dr, "robustness_did")
+    n = cr.set_index("Crash days")["N"]
+    key["crash_days_2026"] = int(n["All crash days"] - n["Without 2026"])
     return key | {"event": ev.to_dict(orient="records"), "crash": cr.to_dict(orient="records"),
                   "placebo": ri.to_dict(orient="records"), "did": dr.to_dict(orient="records")}  # fmt: skip

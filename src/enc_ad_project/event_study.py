@@ -330,13 +330,13 @@ def shock_paths(d: Dataset, window=(-2, 5)) -> dict[str, pd.DataFrame]:
     """Average CAR path (%) of the European portfolios around each type of shock day.
 
     Returns, per shock type, a frame indexed by event day with the mean CAR of
-    EU_AI, EU_CTRL and SPREAD (cumulated from the window start) and the
+    EU_AI, EU_CTRL, EU_CYC and SPREAD (cumulated from the window start) and the
     cross-event standard error of the SPREAD CAR.
     """
     out = {}
     days = shock_days(d)
     for typ in SHOCK_TYPES:
-        cars = {c: [] for c in ["EU_AI", "EU_CTRL", "SPREAD"]}
+        cars = {c: [] for c in ["EU_AI", "EU_CTRL", "EU_CYC", "SPREAD"]}
         for t in days.loc[days["type"] == typ, "date"]:
             day0 = eu_day0(d, t)
             for c in cars:

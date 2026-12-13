@@ -123,10 +123,7 @@ def run(d: Dataset) -> dict:
     R.save_table(gr, "granger")
     split = overnight_split(d)
     R.save_table(split, "overnight_split")
-    slopes = {s: pd.DataFrame({"coef": [key_ll[f"{P.SPREAD_LABEL} | {s}"][f"b{k}"] for k in range(3)],
-                               "se": [key_ll[f"{P.SPREAD_LABEL} | {s}"][f"se{k}"] for k in range(3)]})
-              for s in ("Before ChatGPT", "After ChatGPT")}  # fmt: skip
-    P.timing(slopes, split)
+    P.timing(split, key_ll[f"{P.SPREAD_LABEL} | 2021–2026"]["b2"])
     return {"leadlag": key_ll, "var": key_var,
             "split": {f"{r.part} | {r.us_day}": {"coef": r.coef, "se": r.se, "p": r.p}
                       for r in split.itertuples()}}  # fmt: skip
