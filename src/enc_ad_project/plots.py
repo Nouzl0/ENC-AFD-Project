@@ -215,16 +215,16 @@ def shock_paths(paths: dict[str, pd.DataFrame], summ: pd.DataFrame) -> Path:
     us = [rows[n]["US AI-specific (%)"] for n in rows]
     eu = [rows[n]["_car"] for n in rows]
     w = 0.36
-    b.bar(xs - w / 2 - 0.02, us, w, color=COLORS[C.US_AI], label="US AI stocks (AI-specific)")
-    b.bar(xs + w / 2 + 0.02, eu, w, color=SPREAD, label="Europe: AI spread")
+    b.bar(xs - w / 2 - 0.02, us, w, color=COLORS[C.US_AI], label="US AI, shock day")
+    b.bar(xs + w / 2 + 0.02, eu, w, color=SPREAD, label="Europe AI spread, 2 days")
     for x, v in [*zip(xs - w / 2 - 0.02, us), *zip(xs + w / 2 + 0.02, eu)]:
         b.annotate(f"{'+' if v > 0 else ''}{num(v, 1)}", (x, v), xytext=(0, 3 if v > 0 else -3),
                    textcoords="offset points", ha="center", va="bottom" if v > 0 else "top",
                    fontsize=7)  # fmt: skip
     b.axhline(0, color=AXIS, lw=0.6)
     b.set_xticks(xs, [f"{rows[n]['N']} {n}" for n in rows])
-    b.set_ylim(min(eu + us) - 1.6, max(eu + us) + 2.4)
-    b.set_ylabel("Two-day move (%)")
+    b.set_ylim(min(eu + us) - 1.6, max(eu + us) + 3.6)
+    b.set_ylabel("Move (%)")
     b.set_title("(b) Europe follows down more than up")
     b.legend(loc="upper left", fontsize=7)
     return save(fig, "h1_shock_paths")
