@@ -252,13 +252,15 @@
     parbreak()
     box(width: 100%, text(14pt, fill: gray.darken(30%), subtitle))
   }
-  // Authors and affiliations
+  // Authors and affiliations; the affiliation numbers are only needed when
+  // there is more than one affiliation.
+  let numbered = affiliations.len() > 1
   if authors.len() > 0 {
-    box(inset: (y: 10pt), {
+    box(inset: (top: 10pt, bottom: 2pt), {
       authors.map(author => {
         text(11pt, weight: "semibold", author.name)
         h(1pt)
-        if "affiliations" in author {
+        if "affiliations" in author and numbered {
           super(author.affiliations)
         }
         if "orcid" in author {
@@ -268,10 +270,12 @@
     })
   }
   if affiliations.len() > 0 {
-    box(inset: (bottom: 10pt), {
+    block(below: 10pt, {
       affiliations.map(affiliation => {
-        super(affiliation.id)
-        h(1pt)
+        if numbered {
+          super(affiliation.id)
+          h(1pt)
+        }
         affiliation.name
       }).join(", ")
     })

@@ -1,4 +1,4 @@
-# When US AI Stocks Fall, Does Europe Fall Too?
+# US–EU Market Spillover in AI-Related Stocks
 
 Seminar project for *Analysis of Financial Data* (ENC-AFD), Mendel University in Brno.
 

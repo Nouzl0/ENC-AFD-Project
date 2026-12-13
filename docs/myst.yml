@@ -4,7 +4,7 @@ project:
   id: ce3ca642-7faf-48b4-a90b-aec99f5f2b59
 
   title: "US–EU Market Spillover in AI-Related Stocks"
-  subtitle: "Event-Study and Difference-in-Differences Design"
+  short_title: "US–EU Spillover in AI Stocks"
   open_access: false
 
   authors:
@@ -41,7 +41,7 @@ project:
       few AI models, but it makes chips, chip machines and power equipment 
       for the AI industry. This short study uses daily stock prices from 2021 to
       2026 to examine how closely European AI suppliers are tied to US AI stocks. 
-      They are tied closely: on US AI crash days they fall 5.5 % more than other 
+      They are tied closely: on US AI crash days they fall 5.5 % more than defensive 
       European stocks, and on DeepSeek day they fell 8.2 % more. The link was 
       already strong before ChatGPT, it reacts to AI news rather than to the US 
       market as a whole, and most of it shows up on the same day. European AI 
@@ -52,8 +52,9 @@ project:
       Mendel University in Brno, Faculty of Business and Economics.
 
     availability: >
-      Prices are public (Yahoo Finance) All tables and figures were created in python 
+      Prices are public (Yahoo Finance). All tables and figures were created in Python 
       within the project enc_ad_project. The project is accessible at
+      https://github.com/Nouzl0/ENC-AD-Project.
 
   exports:
     - format: pdf
